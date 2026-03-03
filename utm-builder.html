@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/css/global.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Utm Builder | ToolifyCode</title>
+  <meta name="description" content="Build marketing links with UTM parameters." />
+  <link rel="canonical" href="https://www.toolifycode.com/utm-builder.html" />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    textarea,input,select{background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:var(--fg);padding:10px 12px}
+    textarea{min-height:140px;width:100%}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace}
+    .muted{color:var(--muted)}
+    img.preview{max-width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+  </style>
+
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><meta property="og:title" content="ToolifyCode – Free Online Tools" />
+  <meta property="og:description" content="All-in-one toolbox for developers and students: 28+ privacy-friendly tools." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:url" content="https://www.toolifycode.com/utm-builder.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToolifyCode" />
+  <meta name="twitter:description" content="28+ free tools for developers and students." />
+  <meta name="twitter:image" content="preview.png" />
+
+</head>
+<body>
+<div id="site-header"></div>
+<script src="/header.js"></script>
+  <main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+  <div class="row"><label>Base URL</label><input id="base" class="mono" placeholder="https://example.com/page"></div>
+  <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div><label>utm_source</label><input id="utm_source" placeholder="newsletter"></div>
+    <div><label>utm_medium</label><input id="utm_medium" placeholder="email"></div>
+    <div><label>utm_campaign</label><input id="utm_campaign" placeholder="launch"></div>
+    <div><label>utm_term</label><input id="utm_term" placeholder="password generator"></div>
+    <div><label>utm_content</label><input id="utm_content" placeholder="button-cta"></div>
+  </div>
+  <div class="stack" style="margin-top:8px"><button id="build" class="btn primary">Build URL</button><button id="clear" class="btn">Clear</button></div>
+  <textarea id="result" class="mono" placeholder="Final URL..." readonly></textarea>
+</section>
+<script>(function(){function build(){try{const url=new URL(document.getElementById('base').value);['source','medium','campaign','term','content'].forEach(k=>{const el=document.getElementById('utm_'+k);if(el.value)url.searchParams.set('utm_'+k,el.value)});document.getElementById('result').value=url.toString();}catch(e){alert('Invalid base URL')}}document.getElementById('build').addEventListener('click',build);document.getElementById('clear').addEventListener('click',()=>{document.getElementById('result').value=''});})();</script>
+
+  <footer style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">
+    © 2025 ToolifyCode ·
+    <a href="about.html" style="color:var(--accent);text-decoration:none">About</a> ·
+    <a href="privacy.html" style="color:var(--accent);text-decoration:none">Privacy</a> ·
+    <a href="contact.html" style="color:var(--accent);text-decoration:none">Contact</a>
+  </footer>
+<!-- SEO_BLOCK_START -->
+<section class="card" aria-label="About this tool" id="seo-block">
+  <h2>What is this tool?</h2>
+  <p class="muted">
+    This tool helps you solve common developer tasks quickly, directly in your browser.
+    ToolifyCode is privacy-friendly and does not require sign-up.
+  </p>
+
+  <h2>How to use it</h2>
+  <p class="muted">
+    Paste your input, choose the options you need, and copy the result. The tool runs locally in your browser.
+  </p>
+
+  <h2>Tips</h2>
+  <ul class="muted">
+    <li>Use this tool for quick validation and conversions during development.</li>
+    <li>Double-check results when working with production secrets.</li>
+    <li>Explore related tools from the main hub for faster workflows.</li>
+  </ul>
+
+  <p class="muted">
+    Back to hub: <a href="index.html" style="color:var(--accent);text-decoration:none">ToolifyCode tools</a>.
+  </p>
+</section>
+<!-- SEO_BLOCK_END -->
+</main>
+
+<script>
+// SAFE MODE: surface JS errors instead of silent hangs
+window.addEventListener('error', e => { console.log('[SAFE ERROR]', e.message || e); });
+window.addEventListener('unhandledrejection', e => { console.log('[SAFE PROMISE]', (e.reason && e.reason.message) || e.reason); });
+</script>
+
+</body>
+</html>

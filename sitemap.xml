@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Core Pages -->
+  <url><loc>https://www.toolifycode.com/</loc></url>
+  <url><loc>https://www.toolifycode.com/index.html</loc></url>
+  <url><loc>https://www.toolifycode.com/about.html</loc></url>
+  <url><loc>https://www.toolifycode.com/privacy.html</loc></url>
+  <url><loc>https://www.toolifycode.com/contact.html</loc></url>
+
+  <!-- Hash / Checksum Cluster -->
+  <url><loc>https://www.toolifycode.com/checksum-generator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/hash-generator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/sha256-generator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/sha512-generator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/sha1-generator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/md5-generator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/verify-sha256-windows.html</loc></url>
+  <url><loc>https://www.toolifycode.com/sha256-vs-md5.html</loc></url>
+
+  <!-- Security Tools -->
+  <url><loc>https://www.toolifycode.com/password-generator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/passphrase-generator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/random-string.html</loc></url>
+  <url><loc>https://www.toolifycode.com/jwt-decoder.html</loc></url>
+
+  <!-- Converters -->
+  <url><loc>https://www.toolifycode.com/base64.html</loc></url>
+  <url><loc>https://www.toolifycode.com/url-encoder.html</loc></url>
+  <url><loc>https://www.toolifycode.com/html-entities.html</loc></url>
+  <url><loc>https://www.toolifycode.com/csv-json.html</loc></url>
+  <url><loc>https://www.toolifycode.com/yaml-json.html</loc></url>
+  <url><loc>https://www.toolifycode.com/markdown-to-html.html</loc></url>
+  <url><loc>https://www.toolifycode.com/number-base.html</loc></url>
+  <url><loc>https://www.toolifycode.com/color-converter.html</loc></url>
+  <url><loc>https://www.toolifycode.com/image-to-base64.html</loc></url>
+
+  <!-- Dev Tools -->
+  <url><loc>https://www.toolifycode.com/regex-tester.html</loc></url>
+  <url><loc>https://www.toolifycode.com/text-diff.html</loc></url>
+  <url><loc>https://www.toolifycode.com/url-parser.html</loc></url>
+  <url><loc>https://www.toolifycode.com/cron-parser.html</loc></url>
+  <url><loc>https://www.toolifycode.com/uuid-generator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/timestamp-converter.html</loc></url>
+  <url><loc>https://www.toolifycode.com/ip-subnet-calculator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/utm-builder.html</loc></url>
+  <url><loc>https://www.toolifycode.com/json-validator.html</loc></url>
+  <url><loc>https://www.toolifycode.com/code-formatter.html</loc></url>
+
+  <!-- Text Tools -->
+  <url><loc>https://www.toolifycode.com/case-converter.html</loc></url>
+  <url><loc>https://www.toolifycode.com/slugify.html</loc></url>
+  <url><loc>https://www.toolifycode.com/lorem-ipsum.html</loc></url>
+  <url><loc>https://www.toolifycode.com/text-stats.html</loc></url>
+
+</urlset>

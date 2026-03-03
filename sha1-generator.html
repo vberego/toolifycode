@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>SHA1 Generator Online – Free SHA1 Hash Tool | ToolifyCode</title>
+
+<meta name="description" content="Free SHA1 generator online. Generate SHA1 hash instantly, compare SHA1 values and verify file integrity securely in your browser. 100% client-side.">
+
+<link rel="canonical" href="https://www.toolifycode.com/sha1-generator.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:title" content="SHA1 Generator Online">
+<meta property="og:description" content="Generate SHA1 hash instantly. Fast and secure online tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolifycode.com/sha1-generator.html">
+
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="favicon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SHA1 Generator Online",
+  "url": "https://www.toolifycode.com/sha1-generator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "description": "Generate SHA1 hash instantly in your browser. Supports compare and file hashing.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<style>
+textarea{min-height:140px;width:100%}
+.hash-box{
+margin-top:12px;
+padding:14px;
+border-radius:12px;
+background:#14182b;
+border:1px solid rgba(255,255,255,.08);
+transition:.2s}
+.hash-value{word-break:break-all;margin-top:6px}
+.copy-btn.copied{background:#22c55e!important}
+.file-zone{
+margin-top:20px;
+padding:20px;
+border:2px dashed rgba(255,255,255,.2);
+border-radius:12px;
+text-align:center;
+cursor:pointer}
+.match{border:1px solid #22c55e}
+.nomatch{border:1px solid #ef4444}
+</style>
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>SHA1 Generator Online</h1>
+
+<p class="muted">
+Generate SHA1 hash instantly and compare values to verify file integrity.
+</p>
+
+<textarea id="textInput" class="mono" placeholder="Enter text to generate SHA1..."></textarea>
+
+<div class="row" style="margin-top:10px">
+<button id="generate" class="btn primary">Generate SHA1</button>
+<button id="clear" class="btn">Clear</button>
+</div>
+
+<div class="hash-box">
+<strong>SHA1 Hash Result</strong>
+<button id="copyBtn" class="btn">Copy</button>
+<div id="result" class="hash-value mono"></div>
+</div>
+
+<div style="margin-top:20px">
+<strong>Compare SHA1</strong>
+<input type="text" id="compareInput" placeholder="Paste official SHA1 checksum" style="width:100%;margin-top:6px">
+</div>
+
+<div class="file-zone" id="fileZone">
+Click or drop file to generate SHA1 hash
+<input type="file" id="fileInput" hidden>
+</div>
+
+<div id="fileResult" style="margin-top:10px"></div>
+
+<p class="muted" style="margin-top:16px">
+Need to verify file integrity for multiple algorithms? Use our 
+<a href="checksum-generator.html">Online Checksum Generator</a>.
+</p>
+
+</section>
+
+<section class="card" id="seo-block">
+
+<h2>What is SHA1?</h2>
+<p class="muted">
+SHA1 is a cryptographic hash function that produces a 160-bit hash value.
+Although considered weaker than SHA256, SHA1 is still used for legacy systems and checksum verification.
+</p>
+
+<h2>How to verify a SHA1 checksum</h2>
+<ol class="muted">
+<li>Download the file from the official source.</li>
+<li>Find the official SHA1 checksum provided.</li>
+<li>Generate the SHA1 using this tool.</li>
+<li>Compare both values exactly.</li>
+<li>If they match, the file is authentic.</li>
+</ol>
+
+<h2>Is SHA1 secure?</h2>
+For stronger security, use 
+<a href="sha256-generator.html">SHA256</a> instead.
+<p class="muted">
+SHA1 is no longer recommended for modern cryptographic security applications.
+For stronger security, use SHA256 instead.
+</p>
+
+<h2>Related Tools</h2>
+<p class="muted">
+<a href="checksum-generator.html">Verify Checksum</a> |
+<a href="sha256-generator.html">SHA256 Generator</a> |
+<a href="md5-generator.html">MD5 Generator</a> |
+<a href="hash-generator.html">Advanced Hash Tool</a>
+</p>
+
+</section>
+
+</main>
+
+<footer>
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a>
+</footer>
+
+<script>
+const enc=new TextEncoder();
+const textInput=document.getElementById("textInput");
+const result=document.getElementById("result");
+const compareInput=document.getElementById("compareInput");
+const hashBox=document.querySelector(".hash-box");
+
+async function sha1(text){
+  const buf=await crypto.subtle.digest("SHA-1",enc.encode(text));
+  return Array.from(new Uint8Array(buf))
+  .map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+document.getElementById("generate").onclick=async()=>{
+  result.textContent=await sha1(textInput.value);
+  hashBox.classList.remove("match","nomatch");
+};
+
+document.getElementById("clear").onclick=()=>{
+  textInput.value="";
+  result.textContent="";
+  compareInput.value="";
+  hashBox.classList.remove("match","nomatch");
+};
+
+document.getElementById("copyBtn").onclick=()=>{
+  navigator.clipboard.writeText(result.textContent);
+  const btn=document.getElementById("copyBtn");
+  btn.textContent="Copied ✓";
+  setTimeout(()=>btn.textContent="Copy",1000);
+};
+
+compareInput.addEventListener("input",()=>{
+  const val=compareInput.value.trim();
+  hashBox.classList.remove("match","nomatch");
+  if(!val) return;
+  if(val===result.textContent){
+    hashBox.classList.add("match");
+  } else {
+    hashBox.classList.add("nomatch");
+  }
+});
+
+const fileInput=document.getElementById("fileInput");
+const fileZone=document.getElementById("fileZone");
+
+fileZone.onclick=()=>fileInput.click();
+
+fileInput.onchange=()=>{
+  const file=fileInput.files[0];
+  const reader=new FileReader();
+  reader.onload=async(e)=>{
+    const hashBuffer=await crypto.subtle.digest("SHA-1",e.target.result);
+    const hashArray=Array.from(new Uint8Array(hashBuffer));
+    const hash=hashArray.map(b=>b.toString(16).padStart(2,'0')).join('');
+    result.textContent=hash;
+  };
+  reader.readAsArrayBuffer(file);
+};
+</script>
+
+</body>
+</html>

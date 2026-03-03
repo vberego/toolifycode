@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- SEO -->
+  <title>JSON Validator Online | Validate & Format JSON – ToolifyCode</title>
+  <meta name="description" content="Validate JSON online and format it instantly. Detect errors, pretty-print or minify JSON with ToolifyCode’s free JSON Validator." />
+  <link rel="canonical" href="https://www.toolifycode.com/json-validator.html" />
+  <meta name="robots" content="index,follow" />
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="JSON Validator Online | ToolifyCode" />
+  <meta property="og:description" content="Validate and format JSON online. Find errors instantly, pretty-print or minify JSON in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.toolifycode.com/json-validator.html" />
+  <meta property="og:image" content="https://www.toolifycode.com/preview.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JSON Validator Online | ToolifyCode" />
+  <meta name="twitter:description" content="Validate JSON and format it instantly. Free JSON validator for developers and students." />
+  <meta name="twitter:image" content="https://www.toolifycode.com/preview.png" />
+
+  <!-- Styles -->
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial;background:linear-gradient(180deg,#0f1220,#11152a);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
+    header{padding:18px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+    header a{color:var(--accent);text-decoration:none}
+    main{max-width:980px;width:100%;margin:0 auto;padding:20px;flex:1;display:flex;flex-direction:column;gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    label{color:var(--muted)}
+    input,textarea,select{background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:var(--fg);padding:10px 12px}
+    textarea{min-height:140px;width:100%}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace}
+    .muted{color:var(--muted)}
+    .meter{height:10px;border-radius:999px;background:#0e1326;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+    .bar{height:100%;width:0%}
+    .bar.bad{background:linear-gradient(90deg,#ef4444,#ff7b7b)}
+    .bar.warn{background:linear-gradient(90deg,#f59e0b,#ffd166)}
+    .bar.ok{background:linear-gradient(90deg,#34d399,#22c55e)}
+    .bar.great{background:linear-gradient(90deg,#60a5fa,#22c55e)}
+    .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:#0d1328;border:1px solid rgba(255,255,255,.08)}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:1.2fr .8fr}}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Json Validator | ToolifyCode</title>
+  <meta name="description" content="Validate and pretty‑print JSON data." />
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial;background:linear-gradient(180deg,#0f1220,#11152a);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
+    header{padding:18px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+    header a{color:var(--accent);text-decoration:none}
+    main{max-width:980px;width:100%;margin:0 auto;padding:20px;flex:1;display:flex;flex-direction:column;gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    label{color:var(--muted)}
+    input,textarea,select{background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:var(--fg);padding:10px 12px}
+    textarea{min-height:140px;width:100%}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace}
+    .muted{color:var(--muted)}
+    .meter{height:10px;border-radius:999px;background:#0e1326;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+    .bar{height:100%;width:0%}
+    .bar.bad{background:linear-gradient(90deg,#ef4444,#ff7b7b)}
+    .bar.warn{background:linear-gradient(90deg,#f59e0b,#ffd166)}
+    .bar.ok{background:linear-gradient(90deg,#34d399,#22c55e)}
+    .bar.great{background:linear-gradient(90deg,#60a5fa,#22c55e)}
+    .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:#0d1328;border:1px solid rgba(255,255,255,.08)}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:1.2fr .8fr}}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+<link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><meta property="og:title" content="ToolifyCode – Free Online Tools" />
+  <meta property="og:description" content="All-in-one toolbox for developers and students: 28+ privacy-friendly tools." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:url" content="https://www.toolifycode.com/json-validator.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToolifyCode" />
+  <meta name="twitter:description" content="28+ free tools for developers and students." />
+  <meta name="twitter:image" content="preview.png" />
+
+</head>
+<body>
+<div id="global-search"></div>
+<script src="search.js"></script>
+  <header>
+    <h1>JSON Validator</h1>
+    <nav><a href="index.html">← Back to hub</a></nav>
+  </header>
+  <main>
+    <!-- Affiliate banner (placeholder)
+         Replace href="#" with your affiliate link.
+         You can change the text freely; keep it short (one line). -->
+    <section class="card" id="affiliate-banner" aria-label="Sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div><strong>Recommended:</strong> Secure your passwords with a trusted manager.</div>
+      <a class="btn primary" href="#" rel="nofollow noopener" target="_blank">Learn more</a>
+    </section>
+
+
+<section class="card">
+  <div class="row"><label for="jsonIn">JSON</label></div>
+  <textarea id="jsonIn" class="mono" placeholder='{"example": true}'></textarea>
+  <div class="row" style="justify-content:space-between">
+    <div class="stack"><button id="validate" class="btn primary">Validate</button><button id="minify" class="btn">Minify</button><button id="pretty" class="btn">Pretty</button></div>
+    <div class="muted" id="status">Waiting…</div>
+  </div>
+</section>
+<script>
+(function(){
+  const j=document.getElementById('jsonIn'),status=document.getElementById('status');
+  function ok(m){status.textContent=m;status.style.color='#22c55e'} function bad(m){status.textContent=m;status.style.color='#ef4444'}
+  function get(){return j.value} function set(v){j.value=v}
+  document.getElementById('validate').addEventListener('click',()=>{try{JSON.parse(get());ok('Valid JSON')}catch(e){bad('Invalid JSON: '+e.message)}});
+  document.getElementById('minify').addEventListener('click',()=>{try{const o=JSON.parse(get());set(JSON.stringify(o));ok('Minified')}catch(e){bad('Invalid JSON')}});
+  document.getElementById('pretty').addEventListener('click',()=>{try{const o=JSON.parse(get());set(JSON.stringify(o,null,2));ok('Pretty printed')}catch(e){bad('Invalid JSON')}});
+})();</script>
+
+<section class="card" aria-label="About JSON Validator" id="seo-block">
+  <h2>Online JSON Validator and Formatter</h2>
+  <p class="muted">
+    The JSON Validator allows you to quickly check whether your JSON data is valid and correctly structured.
+    It is especially useful when working with APIs, configuration files, or exchanging data between services.
+  </p>
+
+  <h2>Validate, format, and minify JSON</h2>
+  <p class="muted">
+    Paste your JSON into the editor and click Validate to detect syntax errors instantly.
+    You can also pretty-print JSON for readability or minify it to reduce file size.
+  </p>
+
+  <h2>Common JSON errors</h2>
+  <ul class="muted">
+    <li>Trailing commas</li>
+    <li>Missing quotation marks</li>
+    <li>Incorrect nesting of objects or arrays</li>
+  </ul>
+
+  <p class="muted">
+    Related tools:
+    <a href="csv-json.html">CSV to JSON</a>,
+    <a href="yaml-json.html">YAML to JSON</a>
+  </p>
+</section>
+
+  </main>
+  <footer style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">© 2025 ToolifyCode · <a href="about.html" style="color:var(--accent);text-decoration:none">About</a> · <a href="privacy.html" style="color:var(--accent);text-decoration:none">Privacy</a> · <a href="contact.html" style="color:var(--accent);text-decoration:none">Contact</a></footer>
+
+<script>
+// SAFE MODE: surface JS errors instead of silent hangs
+window.addEventListener('error', e => { console.log('[SAFE ERROR]', e.message || e); });
+window.addEventListener('unhandledrejection', e => { console.log('[SAFE PROMISE]', (e.reason && e.reason.message) || e.reason); });
+</script>
+
+</body>
+</html>

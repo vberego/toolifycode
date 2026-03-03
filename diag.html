@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/css/global.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diag | ToolifyCode</title>
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    code{background:#0e1326;padding:2px 6px;border-radius:8px}
+    table{width:100%;border-collapse:collapse}
+    td,th{padding:8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+  </style>
+
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><meta property="og:title" content="ToolifyCode – Free Online Tools" />
+  <meta property="og:description" content="All-in-one toolbox for developers and students: 28+ privacy-friendly tools." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:url" content="https://www.toolifycode.com/diag.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToolifyCode" />
+  <meta name="twitter:description" content="28+ free tools for developers and students." />
+  <meta name="twitter:image" content="preview.png" />
+
+</head>
+<body>
+<div id="site-header"></div>
+<script src="/header.js"></script>
+  <main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+    <div class="card">
+      <h1>Diagnostics</h1>
+      <p>User-Agent: <code id="ua"></code></p>
+      <p>Platform: <code id="plat"></code></p>
+    </div>
+    <div class="card">
+      <h2>Feature checks</h2>
+      <table>
+        <tbody id="checks"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Console / Error log</h2>
+      <pre id="log" style="white-space:pre-wrap"></pre>
+      <button id="copy" style="margin-top:8px">Copy log</button>
+    </div>
+    <div class="card">
+      <h2>Next steps</h2>
+      <ol>
+        <li>If <strong>Ads</strong> or <strong>Cross‑origin</strong> fails, try the <em>no‑ads</em> build or disable ad blockers.</li>
+        <li>If <strong>Web Crypto</strong> fails, password tools will fall back to Math.random (weaker, but works).</li>
+        <li>If <strong>Clipboard</strong> fails, use manual copy (Ctrl/Cmd+C).</li>
+        <li>Send me the copied log so pot fixa exact.</li>
+      </ol>
+    </div>
+<!-- SEO_BLOCK_START -->
+<section class="card" aria-label="About this tool" id="seo-block">
+  <h2>What is this tool?</h2>
+  <p class="muted">
+    This tool helps you solve common developer tasks quickly, directly in your browser.
+    ToolifyCode is privacy-friendly and does not require sign-up.
+  </p>
+
+  <h2>How to use it</h2>
+  <p class="muted">
+    Paste your input, choose the options you need, and copy the result. The tool runs locally in your browser.
+  </p>
+
+  <h2>Tips</h2>
+  <ul class="muted">
+    <li>Use this tool for quick validation and conversions during development.</li>
+    <li>Double-check results when working with production secrets.</li>
+    <li>Explore related tools from the main hub for faster workflows.</li>
+  </ul>
+
+  <p class="muted">
+    Back to hub: <a href="index.html" style="color:var(--accent);text-decoration:none">ToolifyCode tools</a>.
+  </p>
+</section>
+<!-- SEO_BLOCK_END -->
+  </main>
+<script>
+(function(){
+  const ua = navigator.userAgent;
+  document.getElementById('ua').textContent = ua;
+  document.getElementById('plat').textContent = navigator.platform || 'n/a';
+  const checks = document.getElementById('checks');
+  const log = document.getElementById('log');
+  function add(name, pass, detail){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${name}</td><td class="${pass?'ok':'bad'}">${pass?'OK':'FAIL'}</td><td>${detail||''}</td>`;
+    checks.appendChild(tr);
+  }
+  try{
+    add('Web Crypto', !!(window.crypto && crypto.getRandomValues), (window.crypto&&crypto.subtle)?'subtle OK':'no subtle');
+  }catch(e){ add('Web Crypto', false, e.message); }
+  try{
+    const ok = !!navigator.clipboard;
+    add('Clipboard API', ok, ok?'available':'missing');
+  }catch(e){ add('Clipboard API', false, e.message); }
+  try{
+    const u = new URL('https://example.com/?x=1#h');
+    add('URL API', !!u, 'works');
+  }catch(e){ add('URL API', false, e.message); }
+  try{
+    const fr = new FileReader();
+    add('FileReader', !!fr, 'works');
+  }catch(e){ add('FileReader', false, e.message); }
+  try{
+    const s = document.createElement('script');
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+    s.async = true;
+    s.onerror = () => add('Ads (load test)', false, 'blocked by network/extension');
+    s.onload = () => add('Ads (load test)', true, 'loaded');
+    document.body.appendChild(s);
+  }catch(e){ add('Ads (load test)', false, e.message); }
+  // capture console errors
+  const origErr = console.error.bind(console);
+  console.error = function(...args){ origErr(...args); log.textContent += '[console.error] '+args.join(' ')+'\n'; }
+  window.addEventListener('error', e => {
+    log.textContent += '[window.error] '+(e.message||e)+'\n';
+  });
+  window.addEventListener('unhandledrejection', e => {
+    log.textContent += '[promise] '+(e.reason&&e.reason.message?e.reason.message:e.reason)+'\n';
+  });
+  document.getElementById('copy').addEventListener('click', async ()=>{
+    try{ await navigator.clipboard.writeText(log.textContent||''); alert('Log copied'); }catch{ alert('Copy failed'); }
+  });
+})();</script>
+
+<script>
+// SAFE MODE: surface JS errors instead of silent hangs
+window.addEventListener('error', e => { console.log('[SAFE ERROR]', e.message || e); });
+window.addEventListener('unhandledrejection', e => { console.log('[SAFE PROMISE]', (e.reason && e.reason.message) || e.reason); });
+</script>
+
+</body>
+</html>

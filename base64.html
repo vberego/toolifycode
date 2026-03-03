@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Base64 Encoder & Decoder Online | ToolifyCode</title>
+
+<meta name="description" content="Encode text to Base64 or decode Base64 back to text instantly. UTF-8 safe, URL-safe mode supported, fully client-side.">
+<link rel="canonical" href="https://www.toolifycode.com/base64.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:title" content="Base64 Encoder & Decoder Online">
+<meta property="og:description" content="Encode or decode Base64 instantly in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolifycode.com/base64.html">
+
+<link rel="icon" href="favicon.png">
+
+<style>
+textarea{min-height:140px;width:100%}
+.stack{display:flex;gap:10px;flex-wrap:wrap}
+.btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:white}
+.btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+.mono{font-family:monospace}
+.muted{color:#9aa4c8;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.bad{color:#ef4444}
+.ok{color:#22c55e}
+</style>
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>Base64 Encoder & Decoder</h1>
+
+<div class="stack" style="margin-bottom:12px">
+<label><input type="checkbox" id="urlSafe"> URL-safe mode</label>
+<label><input type="checkbox" id="autoMode"> Auto detect encode/decode</label>
+</div>
+
+<div class="grid">
+
+<div>
+<h3>Text</h3>
+<textarea id="txt" class="mono" placeholder="Hello world"></textarea>
+<div class="muted" id="txtInfo"></div>
+
+<div class="stack" style="margin-top:8px">
+<button id="enc" class="btn primary">Encode →</button>
+<button id="copyTxt" class="btn">Copy</button>
+<button id="clear" class="btn">Clear</button>
+</div>
+</div>
+
+<div>
+<h3>Base64</h3>
+<textarea id="b64" class="mono" placeholder="SGVsbG8gd29ybGQ="></textarea>
+<div class="muted" id="b64Info"></div>
+
+<div class="stack" style="margin-top:8px">
+<button id="dec" class="btn">← Decode</button>
+<button id="copyB64" class="btn">Copy</button>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<script>
+(function(){
+
+const txt=document.getElementById('txt');
+const b64=document.getElementById('b64');
+const urlSafe=document.getElementById('urlSafe');
+const autoMode=document.getElementById('autoMode');
+
+function encodeUTF8(str){
+  return btoa(String.fromCharCode(...new TextEncoder().encode(str)));
+}
+
+function decodeUTF8(str){
+  const bytes=Uint8Array.from(atob(str),c=>c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function makeUrlSafe(str){
+  return str.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+function fromUrlSafe(str){
+  str=str.replace(/-/g,'+').replace(/_/g,'/');
+  while(str.length%4) str+='=';
+  return str;
+}
+
+function isValidBase64(str){
+  return /^[A-Za-z0-9+/=_-]+$/.test(str);
+}
+
+function showInfo(){
+  const txtInfo=document.getElementById('txtInfo');
+  const b64Info=document.getElementById('b64Info');
+
+  const text=txt.value;
+  const base=b64.value;
+
+  const bytes=new TextEncoder().encode(text).length;
+
+  txtInfo.textContent="Length: "+text.length+" chars | Bytes: "+bytes;
+  b64Info.textContent="Length: "+base.length+" chars";
+
+  if(base && !isValidBase64(base)){
+    b64Info.className="muted bad";
+    b64Info.textContent+=" | Invalid Base64 characters detected";
+  } else {
+    b64Info.className="muted";
+  }
+}
+
+function encode(){
+  let result=encodeUTF8(txt.value);
+  if(urlSafe.checked) result=makeUrlSafe(result);
+  b64.value=result;
+  showInfo();
+}
+
+function decode(){
+  try{
+    let input=b64.value.trim();
+    if(urlSafe.checked) input=fromUrlSafe(input);
+    txt.value=decodeUTF8(input);
+    showInfo();
+  }catch{
+    alert("Invalid Base64 input");
+  }
+}
+
+function autoProcess(){
+  if(!autoMode.checked) return;
+
+  const input=b64.value.trim();
+  if(isValidBase64(input)){
+    try{ decode(); return; }catch{}
+  }
+  encode();
+}
+
+async function copy(el,btn){
+  if(!el.value) return;
+  await navigator.clipboard.writeText(el.value);
+  const old=btn.textContent;
+  btn.textContent="Copied ✓";
+  setTimeout(()=>btn.textContent=old,1000);
+}
+
+document.getElementById('enc').onclick=encode;
+document.getElementById('dec').onclick=decode;
+document.getElementById('clear').onclick=()=>{
+  txt.value="";
+  b64.value="";
+  showInfo();
+};
+
+document.getElementById('copyTxt').onclick=function(){copy(txt,this)};
+document.getElementById('copyB64').onclick=function(){copy(b64,this)};
+
+txt.addEventListener("input",()=>{
+  showInfo();
+  if(autoMode.checked) encode();
+});
+
+b64.addEventListener("input",()=>{
+  showInfo();
+  if(autoMode.checked) autoProcess();
+});
+
+showInfo();
+
+})();
+</script>
+
+<section class="card" id="seo-block">
+
+<h2>What is Base64?</h2>
+<p class="muted">
+Base64 encodes binary or text data into ASCII format. It is widely used in APIs,
+JWT tokens, JSON payloads and embedded data URIs.
+</p>
+
+<h2>URL-safe Base64</h2>
+<p class="muted">
+URL-safe Base64 replaces "+" and "/" with "-" and "_" to make encoded values safe for URLs.
+</p>
+
+<h2>Related tools</h2>
+<p class="muted">
+<a href="image-to-base64.html">Image to Base64</a> |
+<a href="jwt-decoder.html">JWT Decoder</a> |
+<a href="hash-generator.html">Hash Generator</a>
+</p>
+
+</section>
+
+</main>
+
+<footer style="padding:16px;text-align:center;font-size:13px;color:#9aa4c8">
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a> ·
+<a href="contact.html">Contact</a>
+</footer>
+
+</body>
+</html>

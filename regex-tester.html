@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/css/global.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Regex Tester | ToolifyCode</title>
+  <meta name="description" content="Test your regular expressions against text." />
+  <link rel="canonical" href="https://www.toolifycode.com/regex-tester.html" />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    input,textarea,select{background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:var(--fg);padding:10px 12px}
+    textarea{min-height:140px;width:100%}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace}
+    .muted{color:var(--muted)}
+    .meter{height:10px;border-radius:999px;background:#0e1326;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+    .bar{height:100%;width:0%}
+    .bar.bad{background:linear-gradient(90deg,#ef4444,#ff7b7b)}
+    .bar.warn{background:linear-gradient(90deg,#f59e0b,#ffd166)}
+    .bar.ok{background:linear-gradient(90deg,#34d399,#22c55e)}
+    .bar.great{background:linear-gradient(90deg,#60a5fa,#22c55e)}
+    .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:#0d1328;border:1px solid rgba(255,255,255,.08)}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:1.2fr .8fr}}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+<link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><meta property="og:title" content="ToolifyCode – Free Online Tools" />
+  <meta property="og:description" content="All-in-one toolbox for developers and students: 28+ privacy-friendly tools." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:url" content="https://www.toolifycode.com/regex-tester.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToolifyCode" />
+  <meta name="twitter:description" content="28+ free tools for developers and students." />
+  <meta name="twitter:image" content="preview.png" />
+
+</head>
+<body>
+<div id="site-header"></div>
+<script src="/header.js"></script>
+  <main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+    <!-- Affiliate banner (placeholder)
+         Replace href="#" with your affiliate link.
+         You can change the text freely; keep it short (one line). -->
+
+
+<section class="card">
+  <div class="row"><label for="pattern">Pattern</label><input id="pattern" class="mono" style="flex:1" placeholder="e.g. ^[a-z]+$"><label><input id="flags" placeholder="gmi" class="mono" style="width:70px" title="Flags (e.g. gmi)"></label></div>
+  <div class="row"><label for="sample">Sample</label></div>
+  <textarea id="sample" class="mono" placeholder="Type sample text here..."></textarea>
+  <div class="row" style="margin-top:8px"><button id="run" class="btn primary">Run</button><span id="count" class="muted"></span></div>
+  <div id="out" class="card" style="margin-top:12px;overflow:auto"></div>
+</section>
+<script>
+(function(){
+  const pat=document.getElementById('pattern'),flags=document.getElementById('flags');
+  const sample=document.getElementById('sample'),out=document.getElementById('out'),count=document.getElementById('count');
+  document.getElementById('run').addEventListener('click',()=>{
+    try{
+      const re=new RegExp(pat.value,flags.value);const text=sample.value;
+      if(!flags.value.includes('g')){const one=text.match(re);if(one){out.innerHTML=text.replace(re,m=>`<mark>${m}</mark>`);count.textContent='1 match';}else{out.textContent=text;count.textContent='0 matches';}}
+      else{out.innerHTML=text.replace(re,m=>`<mark>${m}</mark>`);const matches=text.match(re);count.textContent=matches?matches.length+' matches':'0 matches';}
+    }catch(e){out.textContent='Invalid regex: '+e.message;count.textContent='';}
+  });
+})();</script>
+
+<!-- SEO_BLOCK_START -->
+<section class="card" aria-label="About this tool" id="seo-block">
+  <h2>What is this tool?</h2>
+  <p class="muted">
+    This tool helps you solve common developer tasks quickly, directly in your browser.
+    ToolifyCode is privacy-friendly and does not require sign-up.
+  </p>
+
+  <h2>How to use it</h2>
+  <p class="muted">
+    Paste your input, choose the options you need, and copy the result. The tool runs locally in your browser.
+  </p>
+
+  <h2>Tips</h2>
+  <ul class="muted">
+    <li>Use this tool for quick validation and conversions during development.</li>
+    <li>Double-check results when working with production secrets.</li>
+    <li>Explore related tools from the main hub for faster workflows.</li>
+  </ul>
+
+  <p class="muted">
+    Back to hub: <a href="index.html" style="color:var(--accent);text-decoration:none">ToolifyCode tools</a>.
+  </p>
+</section>
+<!-- SEO_BLOCK_END -->
+  </main>
+  <footer style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">© 2025 ToolifyCode · <a href="about.html" style="color:var(--accent);text-decoration:none">About</a> · <a href="privacy.html" style="color:var(--accent);text-decoration:none">Privacy</a> · <a href="contact.html" style="color:var(--accent);text-decoration:none">Contact</a></footer>
+
+<script>
+// SAFE MODE: surface JS errors instead of silent hangs
+window.addEventListener('error', e => { console.log('[SAFE ERROR]', e.message || e); });
+window.addEventListener('unhandledrejection', e => { console.log('[SAFE PROMISE]', (e.reason && e.reason.message) || e.reason); });
+</script>
+
+</body>
+</html>

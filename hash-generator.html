@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Advanced Hash Generator – SHA256, SHA512, SHA1 & MD5 | ToolifyCode</title>
+
+<meta name="description" content="Advanced hash generator online. Generate SHA256, SHA512, SHA1 and MD5 hashes, compute HMAC, compare values and verify integrity. Developer-friendly and 100% client-side.">
+
+<link rel="canonical" href="https://www.toolifycode.com/hash-generator.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:title" content="Advanced Hash Generator – SHA256, SHA512, SHA1 & MD5">
+<meta property="og:description" content="Generate multiple cryptographic hashes, compute HMAC and compare values instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolifycode.com/hash-generator.html">
+
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="favicon.png">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Advanced Hash Generator",
+  "url": "https://www.toolifycode.com/hash-generator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "description": "Generate SHA256, SHA512, SHA1 and MD5 hashes instantly in your browser. Supports file hashing, HMAC and compare feature.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<style>
+textarea{min-height:140px;width:100%}
+.hash-box{
+margin-top:12px;
+padding:14px;
+border-radius:12px;
+background:#14182b;
+border:1px solid rgba(255,255,255,.08);
+transition:.2s}
+.hash-box.match{border-color:#22c55e;box-shadow:0 0 10px #22c55e}
+.hash-box.nomatch{border-color:#ef4444}
+.hash-value{word-break:break-all;margin-top:6px}
+.copy-btn.copied{background:#22c55e!important}
+.file-zone{
+margin-top:20px;
+padding:20px;
+border:2px dashed rgba(255,255,255,.2);
+border-radius:12px;
+text-align:center;
+cursor:pointer}
+.history-item{
+font-size:12px;
+opacity:.8;
+cursor:pointer;
+margin-top:4px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>Advanced Hash Generator</h1>
+
+<p class="muted">
+This advanced hash generator allows you to compute multiple cryptographic hash algorithms at once.
+Generate SHA256, SHA512, SHA1 and MD5 hashes, calculate HMAC values and verify integrity securely in your browser.
+</p>
+
+<textarea id="textInput" class="mono"></textarea>
+
+<div class="row" style="margin-top:10px">
+<select id="hmacAlgo">
+<option value="SHA256">HMAC-SHA256</option>
+<option value="SHA1">HMAC-SHA1</option>
+<option value="SHA512">HMAC-SHA512</option>
+</select>
+<input type="text" id="hmacKey" placeholder="Optional HMAC key">
+<button id="generate" class="btn primary">Generate</button>
+<button id="share" class="btn">Share</button>
+<button id="clear" class="btn">Clear</button>
+</div>
+
+<div id="results"></div>
+
+<div style="margin-top:20px">
+<strong>Compare hash</strong>
+<input type="text" id="compareInput" style="width:100%;margin-top:6px">
+<div id="hashType" class="muted"></div>
+</div>
+
+<div style="margin-top:20px">
+<strong>History</strong>
+<div id="history"></div>
+</div>
+
+<div class="file-zone" id="fileZone">
+Click or drop file to generate SHA-256 hash
+<input type="file" id="fileInput" hidden>
+</div>
+
+<div id="fileResult" style="margin-top:10px"></div>
+
+</section>
+
+<section class="card" id="seo-block">
+
+<h2>What is a Hash Generator?</h2>
+<p class="muted">
+A hash generator converts input data into a fixed-length cryptographic hash.
+Hashes are widely used in cybersecurity, password storage, digital signatures and file integrity verification.
+</p>
+
+<h2>Supported Algorithms</h2>
+<ul class="muted">
+<li>SHA256 – recommended for modern verification</li>
+<li>SHA512 – higher security within SHA-2 family</li>
+<li>SHA1 – legacy compatibility</li>
+<li>MD5 – file integrity checks</li>
+</ul>
+
+<h2>Related Tools</h2>
+<p class="muted">
+<a href="checksum-generator.html">Checksum Verification Hub</a> |
+<a href="sha256-generator.html">SHA256 Generator</a> |
+<a href="sha512-generator.html">SHA512 Generator</a> |
+<a href="sha1-generator.html">SHA1 Generator</a> |
+<a href="md5-generator.html">MD5 Generator</a> |
+<a href="password-generator.html">Password Generator</a>
+</p>
+
+</section>
+
+</main>
+
+<footer>
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+<script>
+const enc=new TextEncoder();
+const textInput=document.getElementById("textInput");
+const hmacKey=document.getElementById("hmacKey");
+const results=document.getElementById("results");
+
+async function digest(algo,text){
+  const buf=await crypto.subtle.digest(algo,enc.encode(text));
+  return Array.from(new Uint8Array(buf))
+  .map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+function detectHashType(hash){
+  if(hash.length===32)return"MD5";
+  if(hash.length===40)return"SHA-1";
+  if(hash.length===64)return"SHA-256";
+  if(hash.length===128)return"SHA-512";
+  return"Unknown";
+}
+
+function createBox(name,hash){
+  const div=document.createElement("div");
+  div.className="hash-box";
+  div.innerHTML=`
+  <strong>${name}</strong>
+  <button class="btn copy-btn">Copy</button>
+  <div class="hash-value mono">${hash}</div>
+  `;
+  div.querySelector(".copy-btn").onclick=(e)=>{
+    navigator.clipboard.writeText(hash);
+    e.target.classList.add("copied");
+    setTimeout(()=>e.target.classList.remove("copied"),1000);
+  };
+  results.appendChild(div);
+}
+
+document.getElementById("generate").onclick=async()=>{
+  results.innerHTML="";
+  const text=textInput.value;
+  const key=hmacKey.value;
+
+  createBox("SHA-1",await digest("SHA-1",text));
+  createBox("SHA-256",await digest("SHA-256",text));
+  createBox("SHA-512",await digest("SHA-512",text));
+  createBox("MD5",CryptoJS.MD5(text).toString());
+
+  if(key){
+    const algo=document.getElementById("hmacAlgo").value;
+    const hmacHash=CryptoJS["Hmac"+algo](text,key).toString();
+    createBox("HMAC-"+algo,hmacHash);
+  }
+
+  saveHistory(await digest("SHA-256",text));
+};
+
+document.getElementById("compareInput").addEventListener("input",()=>{
+  const val=document.getElementById("compareInput").value.trim();
+  document.querySelectorAll(".hash-box").forEach(box=>{
+    const hash=box.querySelector(".hash-value").textContent;
+    box.classList.remove("match","nomatch");
+    if(!val)return;
+    if(hash===val)box.classList.add("match");
+    else box.classList.add("nomatch");
+  });
+  document.getElementById("hashType").textContent=
+    val?"Detected: "+detectHashType(val):"";
+});
+
+document.getElementById("clear").onclick=()=>{
+  textInput.value="";
+  results.innerHTML="";
+};
+
+document.getElementById("share").onclick=()=>{
+  const url=new URL(window.location);
+  url.searchParams.set("text",textInput.value);
+  navigator.clipboard.writeText(url.toString());
+  alert("Share link copied");
+};
+
+function saveHistory(hash){
+  let h=JSON.parse(localStorage.getItem("hashHistory")||"[]");
+  h.unshift(hash);
+  h=h.slice(0,10);
+  localStorage.setItem("hashHistory",JSON.stringify(h));
+  renderHistory();
+}
+
+function renderHistory(){
+  const h=JSON.parse(localStorage.getItem("hashHistory")||"[]");
+  const div=document.getElementById("history");
+  div.innerHTML="";
+  h.forEach(x=>{
+    const d=document.createElement("div");
+    d.className="history-item mono";
+    d.textContent=x;
+    d.onclick=()=>document.getElementById("compareInput").value=x;
+    div.appendChild(d);
+  });
+}
+
+window.onload=()=>{
+  textInput.value="Hello World!";
+  renderHistory();
+  document.getElementById("generate").click();
+};
+
+const fileInput=document.getElementById("fileInput");
+const fileZone=document.getElementById("fileZone");
+
+fileZone.onclick=()=>fileInput.click();
+
+fileInput.onchange=()=>{
+  const file=fileInput.files[0];
+  const reader=new FileReader();
+  reader.onload=async(e)=>{
+    const hashBuffer=await crypto.subtle.digest("SHA-256",e.target.result);
+    const hashArray=Array.from(new Uint8Array(hashBuffer));
+    const hash=hashArray.map(b=>b.toString(16).padStart(2,'0')).join('');
+    document.getElementById("fileResult").innerHTML=
+      "<strong>SHA-256 File Hash:</strong><br><div class='mono'>"+hash+"</div>";
+  };
+  reader.readAsArrayBuffer(file);
+};
+</script>
+
+</body>
+</html>

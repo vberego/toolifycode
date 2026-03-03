@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Base64 Encoder <title>Base64 Encoder <title>Base64 | ToolifyCode</title> Decoder Online | ToolifyCode</title> Decoder Online | ToolifyCode</title>
+  <meta name="description" content="Encode text to Base64 or decode Base64 back to text instantly. Runs locally in your browser, fast and privacy-friendly." />
+  <link rel="canonical" href="https://www.toolifycode.com/base64.html" />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial;background:linear-gradient(180deg,#0f1220,#11152a);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
+    header{padding:18px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+    header a{color:var(--accent);text-decoration:none}
+    main{max-width:980px;width:100%;margin:0 auto;padding:20px;flex:1;display:flex;flex-direction:column;gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    label{color:var(--muted)}
+    input,textarea,select{background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:var(--fg);padding:10px 12px}
+    textarea{min-height:140px;width:100%}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace}
+    .muted{color:var(--muted)}
+    .meter{height:10px;border-radius:999px;background:#0e1326;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+    .bar{height:100%;width:0%}
+    .bar.bad{background:linear-gradient(90deg,#ef4444,#ff7b7b)}
+    .bar.warn{background:linear-gradient(90deg,#f59e0b,#ffd166)}
+    .bar.ok{background:linear-gradient(90deg,#34d399,#22c55e)}
+    .bar.great{background:linear-gradient(90deg,#60a5fa,#22c55e)}
+    .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:#0d1328;border:1px solid rgba(255,255,255,.08)}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:1.2fr .8fr}}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+<link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><meta property="og:title" content="ToolifyCode – Free Online Tools" />
+  <meta property="og:description" content="All-in-one toolbox for developers and students: 28+ privacy-friendly tools." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:url" content="https://www.toolifycode.com/base64.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToolifyCode" />
+  <meta name="twitter:description" content="28+ free tools for developers and students." />
+  <meta name="twitter:image" content="preview.png" />
+
+</head>
+<body>
+<div id="global-search"></div>
+<script src="search.js"></script>
+  <header>
+    <h1>Base64 Encode/Decode</h1>
+    <nav><a href="index.html">← Back to hub</a></nav>
+  </header>
+  <main>
+    <!-- Affiliate banner (placeholder)
+         Replace href="#" with your affiliate link.
+         You can change the text freely; keep it short (one line). -->
+    <section class="card" id="affiliate-banner" aria-label="Sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div><strong>Recommended:</strong> Secure your passwords with a trusted manager.</div>
+      <a class="btn primary" href="#" rel="nofollow noopener" target="_blank">Learn more</a>
+    </section>
+
+
+<section class="card">
+  <div class="grid">
+    <div><h3 style="margin-bottom:8px">Text</h3><textarea id="txt" class="mono" placeholder="Hello, world!"></textarea><div class="stack" style="margin-top:8px"><button id="enc" class="btn primary">Encode →</button><button id="clear" class="btn">Clear</button></div></div>
+    <div><h3 style="margin-bottom:8px">Base64</h3><textarea id="b64" class="mono" placeholder="SGVsbG8sIHdvcmxkIQ=="></textarea><div class="stack" style="margin-top:8px"><button id="dec" class="btn">← Decode</button></div></div>
+  </div>
+</section>
+<script>
+(function(){
+  function toB64(s){return btoa(unescape(encodeURIComponent(s)));}
+  function fromB64(b){return decodeURIComponent(escape(atob(b)));}
+  const txt=document.getElementById('txt'),b64=document.getElementById('b64');
+  document.getElementById('enc').addEventListener('click',()=>{b64.value=toB64(txt.value)});
+  document.getElementById('dec').addEventListener('click',()=>{try{txt.value=fromB64(b64.value)}catch(e){alert('Invalid Base64')}});
+  document.getElementById('clear').addEventListener('click',()=>{txt.value='';b64.value='';});
+})();</script>
+
+<section class="card" aria-label="About Base64 Tool" id="seo-block">
+  <h2>Base64 Encoder and Decoder</h2>
+  <p class="muted">
+    Base64 encoding converts binary data into a text format that can be safely transmitted over systems
+    that only support text, such as JSON, HTTP headers, or email.
+  </p>
+
+  <h2>Encode and decode Base64</h2>
+  <p class="muted">
+    Use this tool to encode plain text into Base64 or decode Base64 back into readable text.
+    All processing happens locally in your browser without sending data to a server.
+  </p>
+
+  <h2>Typical use cases</h2>
+  <ul class="muted">
+    <li>Working with JWT tokens</li>
+    <li>Embedding data in JSON or HTML</li>
+    <li>Handling API payloads</li>
+  </ul>
+
+  <p class="muted">
+    Related tools:
+    <a href="image-to-base64.html">Image to Base64</a>,
+    <a href="url-encoder.html">URL Encoder</a>
+  </p>
+</section>
+  </main>
+  <footer style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">© 2025 ToolifyCode · <a href="about.html" style="color:var(--accent);text-decoration:none">About</a> · <a href="privacy.html" style="color:var(--accent);text-decoration:none">Privacy</a> · <a href="contact.html" style="color:var(--accent);text-decoration:none">Contact</a></footer>
+
+<script>
+// SAFE MODE: surface JS errors instead of silent hangs
+window.addEventListener('error', e => { console.log('[SAFE ERROR]', e.message || e); });
+window.addEventListener('unhandledrejection', e => { console.log('[SAFE PROMISE]', (e.reason && e.reason.message) || e.reason); });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Checksum Generator & Verification Hub – SHA256, MD5, SHA1, SHA512 | ToolifyCode</title>
+
+<meta name="description" content="Complete checksum verification hub. Generate and verify SHA256, SHA512, SHA1 and MD5 hashes online. Learn how to validate file integrity on Windows, Mac and Linux. 100% client-side and privacy-friendly.">
+
+<link rel="canonical" href="https://www.toolifycode.com/checksum-generator.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:title" content="Checksum Generator & Verification Hub">
+<meta property="og:description" content="Generate and verify file checksums securely. SHA256, SHA512, SHA1 and MD5 supported.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolifycode.com/checksum-generator.html">
+
+<link rel="icon" href="favicon.png">
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>Checksum Generator & Verification Hub</h1>
+
+<p class="muted">
+This page is your complete resource for checksum generation and verification.
+Generate SHA256, SHA512, SHA1 and MD5 hashes instantly and learn how to verify file integrity securely.
+All calculations run locally in your browser.
+</p>
+
+<!-- TOOL SECTION -->
+
+<textarea id="textInput" class="mono" placeholder="Enter text to generate checksum..."></textarea>
+
+<div class="row" style="margin-top:10px">
+<select id="algo">
+<option value="SHA-256">SHA256</option>
+<option value="SHA-512">SHA512</option>
+<option value="SHA-1">SHA1</option>
+<option value="MD5">MD5</option>
+</select>
+<button id="generate" class="btn primary">Generate Checksum</button>
+<button id="clear" class="btn">Clear</button>
+</div>
+
+<div class="card" style="margin-top:16px">
+<strong>Checksum Result</strong>
+<button id="copyBtn" class="btn">Copy</button>
+<div id="result" class="mono" style="margin-top:8px;word-break:break-all;"></div>
+</div>
+
+<div style="margin-top:16px">
+<strong>Compare checksum</strong>
+<input type="text" id="compareInput" placeholder="Paste official checksum here" style="width:100%;margin-top:6px;">
+<div id="compareResult" class="muted" style="margin-top:6px;"></div>
+</div>
+
+</section>
+
+<!-- EDUCATIONAL HUB CONTENT -->
+
+<section class="card" id="seo-block">
+
+<h2>What is a checksum?</h2>
+<p class="muted">
+A checksum is a cryptographic hash value used to verify file integrity.
+If two checksum values match exactly, the file has not been altered or corrupted.
+Checksums are widely used to verify software downloads, ISO files, backups and system updates.
+</p>
+
+<h2>Supported Algorithms</h2>
+
+<h3>SHA256</h3>
+<p class="muted">
+Secure and widely recommended for modern verification.
+<a href="sha256-generator.html">Use SHA256 Generator</a>
+</p>
+
+<h3>SHA512</h3>
+<p class="muted">
+Higher security level within the SHA-2 family.
+<a href="sha512-generator.html">Use SHA512 Generator</a>
+</p>
+
+<h3>SHA1</h3>
+<p class="muted">
+Legacy algorithm used for compatibility.
+<a href="sha1-generator.html">Use SHA1 Generator</a>
+</p>
+
+<h3>MD5</h3>
+<p class="muted">
+Commonly used for file verification but not secure for passwords.
+<a href="md5-generator.html">Use MD5 Generator</a>
+</p>
+
+<h2>How to verify SHA256 on Windows</h2>
+<p class="muted">
+You can verify a SHA256 checksum using Windows Command Prompt.
+See the complete step-by-step guide:
+<a href="verify-sha256-windows.html">How to verify SHA256 on Windows</a>
+</p>
+
+<h2>Algorithm Comparison</h2>
+<p class="muted">
+Understand differences between hashing algorithms:
+<a href="sha256-vs-md5.html">SHA256 vs MD5 Comparison</a>
+</p>
+
+<h2>Why checksum verification matters</h2>
+<p class="muted">
+Verifying checksums protects you from corrupted downloads and malicious file modifications.
+It is a critical step in cybersecurity and system administration.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+<script>
+const enc=new TextEncoder();
+const textInput=document.getElementById("textInput");
+const result=document.getElementById("result");
+const compareInput=document.getElementById("compareInput");
+const compareResult=document.getElementById("compareResult");
+
+async function digest(algo,text){
+  const buf=await crypto.subtle.digest(algo,enc.encode(text));
+  return Array.from(new Uint8Array(buf))
+  .map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+document.getElementById("generate").onclick=async()=>{
+  const algo=document.getElementById("algo").value;
+  const text=textInput.value;
+  if(!text) return;
+
+  if(algo==="MD5"){
+    result.textContent=CryptoJS.MD5(text).toString();
+  }else{
+    result.textContent=await digest(algo,text);
+  }
+};
+
+document.getElementById("clear").onclick=()=>{
+  textInput.value="";
+  result.textContent="";
+  compareInput.value="";
+  compareResult.textContent="";
+};
+
+document.getElementById("copyBtn").onclick=()=>{
+  navigator.clipboard.writeText(result.textContent);
+  const btn=document.getElementById("copyBtn");
+  btn.textContent="Copied ✓";
+  setTimeout(()=>btn.textContent="Copy",1000);
+};
+
+compareInput.addEventListener("input",()=>{
+  const official=compareInput.value.trim();
+  const generated=result.textContent.trim();
+  if(!official || !generated){
+    compareResult.textContent="";
+    return;
+  }
+  if(official===generated){
+    compareResult.textContent="✓ Checksum verified – File is authentic";
+    compareResult.style.color="#22c55e";
+  }else{
+    compareResult.textContent="✗ Checksum mismatch – File may be altered";
+    compareResult.style.color="#ef4444";
+  }
+});
+</script>
+
+</body>
+</html>

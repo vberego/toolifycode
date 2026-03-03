@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>How to Verify SHA256 Checksum on Windows (Step-by-Step Guide)</title>
+
+<meta name="description" content="Learn how to verify SHA256 checksum on Windows using Command Prompt or PowerShell. Step-by-step guide with examples.">
+
+<link rel="canonical" href="https://www.toolifycode.com/verify-sha256-windows.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:title" content="How to Verify SHA256 Checksum on Windows">
+<meta property="og:description" content="Step-by-step guide to verify SHA256 checksum on Windows using built-in tools.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="favicon.png">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Verify SHA256 Checksum on Windows",
+ "description": "Step-by-step guide to verify SHA256 checksum on Windows using Command Prompt and PowerShell.",
+ "author": {
+   "@type": "Organization",
+   "name": "ToolifyCode"
+ }
+}
+</script>
+
+<style>
+.code-box{
+background:#14182b;
+padding:14px;
+border-radius:12px;
+margin-top:10px;
+font-family:monospace;
+overflow-x:auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>How to Verify SHA256 Checksum on Windows</h1>
+
+<p class="muted">
+Verifying a SHA256 checksum ensures that a downloaded file has not been modified, corrupted, or tampered with.
+Windows includes built-in tools to calculate SHA256 hashes without installing any software.
+</p>
+
+<h2>Method 1: Using Command Prompt (certutil)</h2>
+
+<ol>
+<li>Press <strong>Win + R</strong>, type <strong>cmd</strong> and press Enter.</li>
+<li>Navigate to your file location:</li>
+</ol>
+
+<div class="code-box">
+cd C:\Users\YourName\Downloads
+</div>
+
+<ol start="3">
+<li>Run the following command:</li>
+</ol>
+
+<div class="code-box">
+certutil -hashfile filename.exe SHA256
+</div>
+
+<p>
+Windows will display the SHA256 checksum of the file.
+</p>
+
+<h2>Method 2: Using PowerShell</h2>
+
+<ol>
+<li>Right-click Start and open <strong>Windows PowerShell</strong>.</li>
+<li>Run the following command:</li>
+</ol>
+
+<div class="code-box">
+Get-FileHash filename.exe -Algorithm SHA256
+</div>
+
+<p>
+PowerShell will generate the SHA256 hash instantly.
+</p>
+
+<h2>How to Compare the Checksum</h2>
+
+<ol>
+<li>Copy the official SHA256 checksum from the website you downloaded the file from.</li>
+<li>Compare it with the generated value.</li>
+<li>If both values match exactly, the file is authentic.</li>
+</ol>
+
+<h2>Verify SHA256 Online</h2>
+
+<p class="muted">
+If you prefer a browser-based tool, use our 
+<a href="sha256-generator.html">SHA256 Generator</a> 
+or the full 
+<a href="checksum-generator.html">Checksum Verification Tool</a>.
+</p>
+
+</section>
+
+<section class="card" id="seo-block">
+
+<h2>Why verifying SHA256 is important</h2>
+
+<p class="muted">
+Verifying SHA256 protects you from malware-infected downloads and corrupted files.
+It ensures software installers, ISO images, and updates are safe before installation.
+</p>
+
+<h2>Related Guides</h2>
+
+<p class="muted">
+<a href="sha256-generator.html">Generate SHA256 Online</a> |
+<a href="checksum-generator.html">Verify Checksum Online</a> |
+<a href="sha256-vs-md5.html">SHA256 vs MD5 Explained</a>
+</p>
+
+</section>
+
+</main>
+
+<footer>
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a>
+</footer>
+
+</body>
+</html>

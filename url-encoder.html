@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>URL Encoder & Decoder Online | ToolifyCode</title>
+<meta name="description" content="Encode or decode URLs using percent-encoding. Supports full URL and component encoding. Fast and fully client-side.">
+<link rel="canonical" href="https://www.toolifycode.com/url-encoder.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:title" content="URL Encoder & Decoder Online">
+<meta property="og:description" content="Encode or decode URL strings instantly in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolifycode.com/url-encoder.html">
+
+<link rel="icon" href="favicon.png">
+
+<style>
+.stack{display:flex;gap:10px;flex-wrap:wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:#e8ecff}
+.btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+textarea{min-height:140px;width:100%;background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:#e8ecff;padding:10px}
+.mono{font-family:monospace}
+.muted{color:#9aa4c8;font-size:13px}
+.bad{color:#ef4444}
+</style>
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>URL Encoder & Decoder</h1>
+
+<div class="stack" style="margin-bottom:12px">
+<label><input type="radio" name="mode" value="component" checked> Encode component</label>
+<label><input type="radio" name="mode" value="full"> Encode full URL</label>
+<label><input type="checkbox" id="auto"> Auto mode</label>
+</div>
+
+<div class="row">
+<textarea id="input" class="mono" placeholder="https://example.com/?q=Salut lume"></textarea>
+</div>
+
+<div class="stack">
+<button id="encode" class="btn primary">Encode →</button>
+<button id="decode" class="btn">← Decode</button>
+<button id="copy" class="btn">Copy</button>
+<button id="clear" class="btn">Clear</button>
+</div>
+
+<div class="row" style="margin-top:10px">
+<textarea id="output" class="mono" placeholder="https%3A%2F%2Fexample.com%2F%3Fq%3DSalut%20lume"></textarea>
+</div>
+
+<div class="muted" id="info" style="margin-top:6px"></div>
+
+</section>
+
+<script>
+(function(){
+
+const input=document.getElementById("input");
+const output=document.getElementById("output");
+const info=document.getElementById("info");
+const auto=document.getElementById("auto");
+
+function getMode(){
+  return document.querySelector('input[name="mode"]:checked').value;
+}
+
+function encode(){
+  try{
+    if(getMode()==="full"){
+      output.value=encodeURI(input.value);
+    }else{
+      output.value=encodeURIComponent(input.value);
+    }
+    updateInfo();
+  }catch(e){
+    alert("Encoding error");
+  }
+}
+
+function decode(){
+  try{
+    output.value=decodeURIComponent(input.value);
+    updateInfo();
+  }catch(e){
+    alert("Invalid URL encoding");
+  }
+}
+
+function updateInfo(){
+  info.textContent="Input length: "+input.value.length+
+                   " | Output length: "+output.value.length;
+}
+
+async function copy(){
+  if(!output.value) return;
+  await navigator.clipboard.writeText(output.value);
+  const btn=document.getElementById("copy");
+  const old=btn.textContent;
+  btn.textContent="Copied ✓";
+  setTimeout(()=>btn.textContent=old,1000);
+}
+
+document.getElementById("encode").onclick=encode;
+document.getElementById("decode").onclick=decode;
+document.getElementById("copy").onclick=copy;
+document.getElementById("clear").onclick=()=>{
+  input.value="";
+  output.value="";
+  updateInfo();
+};
+
+input.addEventListener("input",()=>{
+  updateInfo();
+  if(auto.checked) encode();
+});
+
+})();
+</script>
+
+<section class="card" id="seo-block">
+
+<h2>What is URL Encoding?</h2>
+<p class="muted">
+URL encoding (percent-encoding) converts unsafe characters into a format that can be transmitted over the Internet.
+Spaces become %20, special characters become hexadecimal codes.
+</p>
+
+<h2>Encode component vs full URL</h2>
+<p class="muted">
+Use component encoding for query parameters.
+Use full URL encoding when you need to preserve URL structure.
+</p>
+
+<h2>Related tools</h2>
+<p class="muted">
+<a href="base64.html">Base64 Encoder</a> |
+<a href="html-entities.html">HTML Entities</a> |
+<a href="jwt-decoder.html">JWT Decoder</a>
+</p>
+
+</section>
+
+<footer style="padding:16px;text-align:center;font-size:13px;color:#9aa4c8">
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a> ·
+<a href="contact.html">Contact</a>
+</footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>HTML Entities Encoder & Decoder | ToolifyCode</title>
+<meta name="description" content="Escape or unescape HTML entities instantly. Supports named, decimal and hexadecimal entities. 100% client-side.">
+<link rel="canonical" href="https://www.toolifycode.com/html-entities.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:title" content="HTML Entities Encoder & Decoder">
+<meta property="og:description" content="Escape or decode HTML entities instantly in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolifycode.com/html-entities.html">
+
+<link rel="icon" href="favicon.png">
+
+<style>
+.stack{display:flex;gap:10px;flex-wrap:wrap}
+.btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:#e8ecff}
+.btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+textarea{min-height:140px;width:100%;background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:#e8ecff;padding:10px}
+.mono{font-family:monospace}
+.muted{color:#9aa4c8;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>HTML Entities Encoder & Decoder</h1>
+
+<div class="stack" style="margin-bottom:12px">
+<label><input type="checkbox" id="auto"> Auto mode</label>
+</div>
+
+<textarea id="text" class="mono" placeholder="<div>Hello & 'world'</div>"></textarea>
+
+<div class="stack" style="margin-top:10px">
+<button id="escape" class="btn primary">Escape</button>
+<button id="unescape" class="btn">Unescape</button>
+<button id="copy" class="btn">Copy</button>
+<button id="clear" class="btn">Clear</button>
+</div>
+
+<div class="muted" id="info" style="margin-top:6px"></div>
+
+</section>
+
+<script>
+(function(){
+
+const textarea=document.getElementById("text");
+const info=document.getElementById("info");
+const auto=document.getElementById("auto");
+
+function escapeHTML(str){
+  return str
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+function unescapeHTML(str){
+  const txt=document.createElement("textarea");
+  txt.innerHTML=str;
+  return txt.value;
+}
+
+function updateInfo(){
+  info.textContent="Length: "+textarea.value.length+" characters";
+}
+
+function doEscape(){
+  textarea.value=escapeHTML(textarea.value);
+  updateInfo();
+}
+
+function doUnescape(){
+  textarea.value=unescapeHTML(textarea.value);
+  updateInfo();
+}
+
+async function copy(){
+  if(!textarea.value) return;
+  await navigator.clipboard.writeText(textarea.value);
+  const btn=document.getElementById("copy");
+  const old=btn.textContent;
+  btn.textContent="Copied ✓";
+  setTimeout(()=>btn.textContent=old,1000);
+}
+
+document.getElementById("escape").onclick=doEscape;
+document.getElementById("unescape").onclick=doUnescape;
+document.getElementById("copy").onclick=copy;
+document.getElementById("clear").onclick=()=>{
+  textarea.value="";
+  updateInfo();
+};
+
+textarea.addEventListener("input",()=>{
+  updateInfo();
+  if(auto.checked){
+    doEscape();
+  }
+});
+
+updateInfo();
+
+})();
+</script>
+
+<section class="card" id="seo-block">
+
+<h2>What are HTML Entities?</h2>
+<p class="muted">
+HTML entities represent special characters in HTML using codes such as &amp;lt; for &lt; or &amp;amp; for &amp;.
+They prevent browsers from interpreting characters like &lt;div&gt; as real HTML.
+</p>
+
+<h2>When to use HTML escaping</h2>
+<p class="muted">
+Use HTML escaping when displaying user input, preventing XSS vulnerabilities,
+or embedding special characters inside HTML documents.
+</p>
+
+<h2>Supported entity types</h2>
+<ul class="muted">
+<li>Named entities (&amp;lt;, &amp;gt;, &amp;amp;)</li>
+<li>Decimal numeric entities (&#60;)</li>
+<li>Hexadecimal numeric entities (&#x3C;)</li>
+</ul>
+
+<h2>Related tools</h2>
+<p class="muted">
+<a href="url-encoder.html">URL Encoder</a> |
+<a href="base64.html">Base64 Encoder</a> |
+<a href="json-validator.html">JSON Validator</a>
+</p>
+
+</section>
+
+</main>
+
+<footer style="padding:16px;text-align:center;font-size:13px;color:#9aa4c8">
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a> ·
+<a href="contact.html">Contact</a>
+</footer>
+
+</body>
+</html>

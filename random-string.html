@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Random String Generator – Advanced & Secure | ToolifyCode</title>
+
+<meta name="description" content="Advanced random string generator with entropy calculation, custom characters, multiple output, and secure browser-based randomness.">
+
+<link rel="canonical" href="https://www.toolifycode.com/random-string.html">
+<meta name="robots" content="index,follow">
+
+<link rel="icon" href="favicon.png">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:flex;gap:10px;flex-wrap:wrap}
+.btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:white}
+.btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+textarea,input{background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:white;padding:10px 12px}
+textarea{min-height:120px;width:100%}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.muted{color:#9aa4c8}
+.output-box{margin-top:10px;padding:10px;background:#14182b;border-radius:12px}
+.copy-small{font-size:12px;padding:4px 8px}
+</style>
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>Random String Generator</h1>
+
+<div class="row">
+<label>Length</label>
+<input id="len" type="number" value="16" min="1" max="256" style="width:100px">
+
+<label>Quantity</label>
+<input id="qty" type="number" value="1" min="1" max="20" style="width:80px">
+</div>
+
+<div class="row">
+<label><input type="checkbox" id="letters" checked> Letters</label>
+<label><input type="checkbox" id="numbers" checked> Numbers</label>
+<label><input type="checkbox" id="symbols"> Symbols</label>
+<label><input type="checkbox" id="exclude"> Exclude similar (0,O,l,1)</label>
+</div>
+
+<div class="row">
+<label>Custom characters</label>
+<input id="custom" type="text" placeholder="Optional extra characters">
+</div>
+
+<div class="stack">
+<button id="gen" class="btn primary">Generate</button>
+<button id="copyAll" class="btn">Copy All</button>
+</div>
+
+<div id="entropy" class="muted" style="margin-top:10px"></div>
+
+<div id="results" style="margin-top:10px"></div>
+
+</section>
+
+<section class="card" id="seo-block">
+
+<h2>Advanced Random String Generator</h2>
+
+<p class="muted">
+Generate secure random strings using the browser's cryptographic random API.
+Supports custom characters, multiple outputs and entropy calculation.
+Everything runs locally in your browser.
+</p>
+
+<h2>Related Tools</h2>
+<p class="muted">
+<a href="password-generator.html">Password Generator</a> |
+<a href="passphrase-generator.html">Passphrase Generator</a> |
+<a href="uuid-generator.html">UUID Generator</a> |
+<a href="hash-generator.html">Hash Generator</a>
+</p>
+
+</section>
+
+<footer style="padding:16px;text-align:center;font-size:13px;color:#9aa4c8">
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a> ·
+<a href="contact.html">Contact</a>
+</footer>
+
+</main>
+
+<script>
+(function(){
+
+const LETTERS="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const NUMBERS="0123456789";
+const SYMBOLS="!@#$%^&*()_-+=[]{};:,.<>/?";
+const SIMILAR="0O1lI";
+
+function secureRnd(n){
+  const arr=new Uint32Array(1);
+  crypto.getRandomValues(arr);
+  return arr[0] % n;
+}
+
+function buildCharset(){
+  let set="";
+  if(document.getElementById("letters").checked) set+=LETTERS;
+  if(document.getElementById("numbers").checked) set+=NUMBERS;
+  if(document.getElementById("symbols").checked) set+=SYMBOLS;
+  set+=document.getElementById("custom").value || "";
+
+  if(document.getElementById("exclude").checked){
+    set=[...set].filter(c=>!SIMILAR.includes(c)).join('');
+  }
+
+  return [...new Set(set)].join('');
+}
+
+function generateOne(len,set){
+  let s="";
+  for(let i=0;i<len;i++){
+    s+=set[secureRnd(set.length)];
+  }
+  return s;
+}
+
+function calculateEntropy(len,setLength){
+  if(setLength===0) return 0;
+  return (len*Math.log2(setLength)).toFixed(1);
+}
+
+function generate(){
+  const len=Math.max(1,Math.min(256,Number(lenInput.value)));
+  const qty=Math.max(1,Math.min(20,Number(qtyInput.value)));
+
+  const set=buildCharset();
+  if(!set.length){
+    alert("Select at least one character set");
+    return;
+  }
+
+  results.innerHTML="";
+  const entropy=calculateEntropy(len,set.length);
+  entropyDiv.textContent="Entropy: "+entropy+" bits";
+
+  for(let i=0;i<qty;i++){
+    const str=generateOne(len,set);
+
+    const box=document.createElement("div");
+    box.className="output-box mono";
+    box.innerHTML=`
+      ${str}
+      <button class="btn copy-small">Copy</button>
+    `;
+
+    box.querySelector("button").onclick=()=>{
+      navigator.clipboard.writeText(str);
+      box.querySelector("button").textContent="Copied!";
+      setTimeout(()=>box.querySelector("button").textContent="Copy",1000);
+    };
+
+    results.appendChild(box);
+  }
+}
+
+function copyAll(){
+  const all=[...document.querySelectorAll(".output-box")]
+    .map(b=>b.firstChild.textContent.trim())
+    .join("\n");
+
+  if(!all) return;
+
+  navigator.clipboard.writeText(all);
+  const btn=document.getElementById("copyAll");
+  const old=btn.textContent;
+  btn.textContent="Copied!";
+  setTimeout(()=>btn.textContent=old,1200);
+}
+
+const lenInput=document.getElementById("len");
+const qtyInput=document.getElementById("qty");
+const results=document.getElementById("results");
+const entropyDiv=document.getElementById("entropy");
+
+document.getElementById("gen").addEventListener("click",generate);
+document.getElementById("copyAll").addEventListener("click",copyAll);
+
+generate();
+
+})();
+</script>
+
+</body>
+</html>

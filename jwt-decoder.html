@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/css/global.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JWT Decoder Online | Decode JSON Web Tokens – ToolifyCode</title>
+  <meta name="description" content="Decode a JWT token online and view header and payload as JSON. Client-side decoding, privacy-friendly, no sign-up." />
+  <link rel="canonical" href="https://www.toolifycode.com/jwt-decoder.html" />
+  <meta name="robots" content="index,follow" />
+
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    textarea,input,select{background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:var(--fg);padding:10px 12px}
+    textarea{min-height:140px;width:100%}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace}
+    .muted{color:var(--muted)}
+  </style>
+
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+  <textarea id="jwt" class="mono" placeholder="eyJhbGciOi..."></textarea>
+
+  <div class="stack">
+    <button id="decode" class="btn primary">Decode</button>
+    <button id="clear" class="btn">Clear</button>
+  </div>
+
+  <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+
+    <div class="card">
+      <div class="muted">Header</div>
+      <pre id="hdr" class="mono"></pre>
+      <button id="copyHdr" class="btn">Copy header</button>
+    </div>
+
+    <div class="card">
+      <div class="muted">Payload</div>
+      <pre id="pld" class="mono"></pre>
+      <button id="copyPld" class="btn">Copy payload</button>
+    </div>
+
+  </div>
+
+  <p class="muted">Note: This tool does <strong>not</strong> verify the signature. Decode only.</p>
+</section>
+
+<script>
+(function(){
+
+function b64urlToBytes(s){
+  s=s.replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length%4)s+='=';
+  const str=atob(s);
+  return new TextDecoder().decode(
+    new Uint8Array([...str].map(c=>c.charCodeAt(0)))
+  );
+}
+
+function pretty(s){
+  try{return JSON.stringify(JSON.parse(s),null,2)}
+  catch{return s}
+}
+
+const t=document.getElementById('jwt');
+const h=document.getElementById('hdr');
+const p=document.getElementById('pld');
+const copyHdr=document.getElementById('copyHdr');
+const copyPld=document.getElementById('copyPld');
+
+document.getElementById('decode').addEventListener('click',()=>{
+  try{
+    const [a,b]=t.value.trim().split('.');
+    h.textContent=pretty(b64urlToBytes(a));
+    p.textContent=pretty(b64urlToBytes(b));
+  }catch(e){
+    alert('Invalid JWT');
+  }
+});
+
+document.getElementById('clear').addEventListener('click',()=>{
+  t.value='';
+  h.textContent='';
+  p.textContent='';
+});
+
+async function copyText(text,btn){
+  if(!text) return;
+  await navigator.clipboard.writeText(text);
+  const old=btn.textContent;
+  btn.textContent="Copied!";
+  setTimeout(()=>btn.textContent=old,1200);
+}
+
+copyHdr.addEventListener('click',()=>copyText(h.textContent,copyHdr));
+copyPld.addEventListener('click',()=>copyText(p.textContent,copyPld));
+
+})();
+</script>
+
+<section class="card" id="seo-block">
+
+<h2>Free JWT Decoder</h2>
+
+<p class="muted">
+This JWT Decoder allows you to decode JSON Web Tokens directly in your browser.
+JWT tokens are commonly used for authentication in web applications and APIs.
+This tool helps you inspect the header and payload quickly without sending data to any server.
+</p>
+
+<h2>How to use this JWT decoder</h2>
+<ul class="muted">
+<li>Paste your JWT token into the input field</li>
+<li>Click Decode</li>
+<li>Inspect header and payload</li>
+</ul>
+
+<h2>Related tools</h2>
+<p class="muted">
+<a href="base64.html">Base64 Encoder / Decoder</a>,
+<a href="hash-generator.html">Hash Generator</a>,
+<a href="json-validator.html">JSON Validator</a>
+</p>
+
+</section>
+
+<footer style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a> ·
+<a href="contact.html">Contact</a>
+</footer>
+
+</main>
+
+</body>
+</html>

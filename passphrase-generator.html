@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Passphrase Generator – Secure Diceware Style | ToolifyCode</title>
+
+<meta name="description" content="Generate secure human-readable passphrases using a local diceware-style wordlist. 100% client-side and privacy-friendly.">
+
+<link rel="canonical" href="https://www.toolifycode.com/passphrase-generator.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:title" content="Passphrase Generator | ToolifyCode">
+<meta property="og:description" content="Generate secure human-readable passphrases instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolifycode.com/passphrase-generator.html">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Passphrase Generator",
+  "url": "https://www.toolifycode.com/passphrase-generator.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "All",
+  "description": "Generate secure diceware-style passphrases locally in your browser.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<style>
+.card{background:#14182b;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:flex;gap:10px;flex-wrap:wrap}
+.btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:#e8ecff;transition:.2s}
+.btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.muted{color:#9aa4c8}
+.pill{font-size:12px;padding:4px 10px;border-radius:999px;background:#0d1328;border:1px solid rgba(255,255,255,.08)}
+</style>
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>Passphrase Generator</h1>
+
+<div class="row" style="justify-content:space-between;margin-top:10px">
+<div class="stack">
+<span class="pill">Secure Random</span>
+<span class="pill">Offline</span>
+</div>
+<div class="stack">
+<button id="copy" class="btn">Copy</button>
+<button id="gen" class="btn primary">Generate</button>
+</div>
+</div>
+
+<div class="row" style="margin-top:10px">
+<input id="out" class="mono" type="text" style="flex:1;font-size:18px" readonly>
+</div>
+
+<div class="row">
+<label>Words</label>
+<input id="words" type="range" min="3" max="10" value="6">
+<input id="wordsVal" type="number" min="3" max="10" value="6" style="width:80px">
+
+<label><input id="caps" type="checkbox"> Capitalize</label>
+<label><input id="sepDash" type="checkbox" checked> Dash</label>
+<label><input id="addNum" type="checkbox"> Add number</label>
+<label><input id="addSym" type="checkbox"> Add symbol</label>
+</div>
+
+<p class="muted">Uses a local wordlist (wordlist.txt).</p>
+
+</section>
+
+<section class="card" style="margin-top:20px">
+
+<h2>What is a passphrase?</h2>
+<p class="muted">
+A passphrase is a long password made from multiple random words.
+Long passphrases are easier to remember and often more secure than short complex passwords.
+</p>
+
+<h2>Why use passphrases?</h2>
+<ul class="muted">
+<li>Harder to brute-force due to length</li>
+<li>Easier to remember</li>
+<li>Ideal for password managers and encryption</li>
+</ul>
+
+<h2>Related Tools</h2>
+<p class="muted">
+<a href="password-generator.html">Password Generator</a> |
+<a href="password-strength-checker.html">Password Strength Checker</a> |
+<a href="hash-generator.html">Hash Generator</a>
+</p>
+
+</section>
+
+</main>
+
+<footer style="padding:16px;text-align:center">
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a> ·
+<a href="contact.html">Contact</a>
+</footer>
+
+<script>
+(function(){
+let WL=[];
+
+const el=id=>document.getElementById(id);
+
+const rnd=n=>{
+const a=new Uint32Array(1);
+crypto.getRandomValues(a);
+return a[0]%n;
+};
+
+function pick(){
+return WL[rnd(WL.length)];
+}
+
+function generate(){
+if(!WL.length)return;
+
+const n=Number(el('words').value);
+let arr=[];
+let used=new Set();
+
+while(arr.length<n){
+let w=pick();
+if(!used.has(w)){
+used.add(w);
+arr.push(w);
+}
+}
+
+if(el('caps').checked)
+arr=arr.map(w=>w.charAt(0).toUpperCase()+w.slice(1));
+
+const sep=el('sepDash').checked?'-':' ';
+
+if(el('addNum').checked)arr.push(String(rnd(100)));
+if(el('addSym').checked)arr.push(['!','?','#','@','$','%','&','*'][rnd(8)]);
+
+el('out').value=arr.join(sep);
+}
+
+fetch('/wordlist.txt')
+.then(r=>r.text())
+.then(text=>{
+WL=text.split('\n')
+.map(w=>w.trim())
+.filter(Boolean);
+generate();
+});
+
+el('gen').addEventListener('click',generate);
+
+el('copy').addEventListener('click',()=>{
+if(!el('out').value)return;
+navigator.clipboard.writeText(el('out').value);
+const btn=el('copy');
+btn.textContent="Copied ✓";
+btn.style.background="#22c55e";
+setTimeout(()=>{
+btn.textContent="Copy";
+btn.style.background="";
+},1000);
+});
+
+el('words').addEventListener('input',e=>el('wordsVal').value=e.target.value);
+el('wordsVal').addEventListener('input',e=>{
+const v=Math.min(10,Math.max(3,Number(e.target.value)));
+el('words').value=v;
+el('wordsVal').value=v;
+});
+
+})();
+</script>
+
+</body>
+</html>

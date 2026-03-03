@@ -1,0 +1,5 @@
+*.bak
+*.save
+bak_*
+*.old
+*.sh

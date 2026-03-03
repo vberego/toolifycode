@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UUID Generator Online (v4) | Create RFC4122 UUIDs – ToolifyCode</title>
+  <meta name="description" content="Generate UUID v4 identifiers online using Web Crypto. Useful for databases, request IDs, and distributed systems." />
+  <link rel="canonical" href="https://www.toolifycode.com/uuid-generator.html" />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial;background:linear-gradient(180deg,#0f1220,#11152a);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
+    header{padding:18px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+    header a{color:var(--accent);text-decoration:none}
+    main{max-width:980px;width:100%;margin:0 auto;padding:20px;flex:1;display:flex;flex-direction:column;gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    textarea,input,select{background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:var(--fg);padding:10px 12px}
+    textarea{min-height:140px;width:100%}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace}
+    .muted{color:var(--muted)}
+  </style>
+  <!-- AdSense (if present in other pages) intentionally not auto-injected here to keep tools fast. -->
+
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><meta property="og:title" content="ToolifyCode – Free Online Tools" />
+  <meta property="og:description" content="All-in-one toolbox for developers and students: 28+ privacy-friendly tools." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:url" content="https://www.toolifycode.com/uuid-generator.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToolifyCode" />
+  <meta name="twitter:description" content="28+ free tools for developers and students." />
+  <meta name="twitter:image" content="preview.png" />
+
+</head>
+<body>
+<div id="global-search"></div>
+<script src="search.js"></script>
+  <header>
+    <h1>UUID v4 Generator</h1>
+    <nav><a href="index.html">← Back to hub</a></nav>
+  </header>
+  <main>
+  <!-- Affiliate banner placeholder -->
+  <section class="card" id="affiliate-banner" aria-label="Sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div><strong>Recommended:</strong> Secure your passwords with a trusted manager.</div>
+    <a class="btn primary" href="#" rel="nofollow noopener" target="_blank">Learn more</a>
+  </section>
+
+<section class="card">
+  <div class="row"><input id="count" type="number" value="5" min="1" max="100" style="width:100px"><button id="gen" class="btn primary">Generate</button></div>
+  <textarea id="list" class="mono" placeholder="UUIDs will appear here..." readonly></textarea>
+</section>
+<script>(function(){function v4(){const a=new Uint8Array(16);crypto.getRandomValues(a);a[6]=(a[6]&0x0f)|0x40;a[8]=(a[8]&0x3f)|0x80;const h=[...a].map(x=>x.toString(16).padStart(2,'0'));return `${h[0]}${h[1]}${h[2]}${h[3]}-${h[4]}${h[5]}-${h[6]}${h[7]}-${h[8]}${h[9]}-${h[10]}${h[11]}${h[12]}${h[13]}${h[14]}${h[15]}`;}const c=document.getElementById('count'),t=document.getElementById('list');document.getElementById('gen').addEventListener('click',()=>{const n=Math.min(100,Math.max(1,Number(c.value)));const arr=[];for(let i=0;i<n;i++)arr.push(v4());t.value=arr.join('\n');});})();</script>
+
+  <footer style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">
+    © 2025 ToolifyCode ·
+    <a href="about.html" style="color:var(--accent);text-decoration:none">About</a> ·
+    <a href="privacy.html" style="color:var(--accent);text-decoration:none">Privacy</a> ·
+    <a href="contact.html" style="color:var(--accent);text-decoration:none">Contact</a>
+  </footer>
+<section class="card" aria-label="About UUID Generator" id="seo-block">
+  <h2>UUID Generator Online</h2>
+  <p class="muted">
+    A UUID (Universally Unique Identifier) is a 128-bit value used to uniquely identify records, sessions,
+    or objects across distributed systems.
+  </p>
+
+  <h2>Why use UUIDs?</h2>
+  <p class="muted">
+    UUIDs reduce the risk of collisions and are ideal for systems that generate identifiers independently,
+    such as microservices or client-side applications.
+  </p>
+
+  <h2>Common use cases</h2>
+  <ul class="muted">
+    <li>Database primary keys</li>
+    <li>Request or transaction IDs</li>
+    <li>File and object identifiers</li>
+  </ul>
+
+  <p class="muted">
+    Related tools:
+    <a href="random-string.html">Random String Generator</a>,
+    <a href="timestamp-converter.html">Timestamp Converter</a>
+  </p>
+</section>
+</main>
+
+<script>
+// SAFE MODE: surface JS errors instead of silent hangs
+window.addEventListener('error', e => { console.log('[SAFE ERROR]', e.message || e); });
+window.addEventListener('unhandledrejection', e => { console.log('[SAFE PROMISE]', (e.reason && e.reason.message) || e.reason); });
+</script>
+
+</body>
+</html>

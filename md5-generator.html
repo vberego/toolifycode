@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MD5 Generator Online – Free MD5 Hash Tool | ToolifyCode</title>
+
+<meta name="description" content="Free MD5 generator online. Generate MD5 hash instantly, compare MD5 values and verify file integrity securely in your browser. 100% client-side.">
+
+<link rel="canonical" href="https://www.toolifycode.com/md5-generator.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:title" content="MD5 Generator Online">
+<meta property="og:description" content="Generate MD5 hash instantly. Fast and secure online tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolifycode.com/md5-generator.html">
+
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="favicon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MD5 Generator Online",
+  "url": "https://www.toolifycode.com/md5-generator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "description": "Generate MD5 hash instantly in your browser. Supports compare and file hashing.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<style>
+textarea{min-height:140px;width:100%}
+.hash-box{
+margin-top:12px;
+padding:14px;
+border-radius:12px;
+background:#14182b;
+border:1px solid rgba(255,255,255,.08);
+transition:.2s}
+.hash-value{word-break:break-all;margin-top:6px}
+.copy-btn.copied{background:#22c55e!important}
+.file-zone{
+margin-top:20px;
+padding:20px;
+border:2px dashed rgba(255,255,255,.2);
+border-radius:12px;
+text-align:center;
+cursor:pointer}
+.match{border:1px solid #22c55e}
+.nomatch{border:1px solid #ef4444}
+</style>
+</head>
+
+<body>
+
+<div id="site-header"></div>
+<script src="/header.js"></script>
+
+<main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+
+<section class="card">
+
+<h1>MD5 Generator Online</h1>
+
+<p class="muted">
+Generate MD5 hash instantly and verify file integrity easily.
+</p>
+
+<textarea id="textInput" class="mono" placeholder="Enter text to generate MD5..."></textarea>
+
+<div class="row" style="margin-top:10px">
+<button id="generate" class="btn primary">Generate MD5</button>
+<button id="clear" class="btn">Clear</button>
+</div>
+
+<div class="hash-box">
+<strong>MD5 Hash Result</strong>
+<button id="copyBtn" class="btn">Copy</button>
+<div id="result" class="hash-value mono"></div>
+</div>
+
+<div style="margin-top:20px">
+<strong>Compare MD5</strong>
+<input type="text" id="compareInput" placeholder="Paste official MD5 checksum" style="width:100%;margin-top:6px">
+</div>
+
+<div class="file-zone" id="fileZone">
+Click or drop file to generate MD5 hash
+<input type="file" id="fileInput" hidden>
+</div>
+
+<div id="fileResult" style="margin-top:10px"></div>
+
+<p class="muted" style="margin-top:16px">
+Need stronger algorithms like SHA256 or SHA512?  
+Use our <a href="checksum-generator.html">Online Checksum Generator</a>.
+</p>
+
+</section>
+
+<section class="card" id="seo-block">
+
+<h2>What is MD5?</h2>
+<p class="muted">
+MD5 is a widely used hash function that produces a 128-bit fixed-length hash value.
+Although not recommended for password security, MD5 is still used for checksum validation and file integrity verification.
+</p>
+
+<h2>How to verify an MD5 checksum</h2>
+<ol class="muted">
+<li>Download the file from a trusted source.</li>
+<li>Locate the official MD5 checksum.</li>
+<li>Generate the MD5 using this tool.</li>
+<li>Compare both values exactly.</li>
+<li>If they match, the file has not been modified.</li>
+</ol>
+
+<h2>When should you use MD5?</h2>
+<p class="muted">
+MD5 is commonly used for download verification and legacy systems.
+For modern security applications, <a href="sha256-generator.html">SHA256</a> is recommended.
+</p>
+
+<h2>Related Tools</h2>
+<p class="muted">
+<a href="checksum-generator.html">Verify Checksum</a> |
+<a href="sha256-generator.html">SHA256 Generator</a> |
+<a href="sha1-generator.html">SHA1 Generator</a> |
+<a href="sha512-generator.html">SHA512 Generator</a> |
+<a href="hash-generator.html">Advanced Hash Tool</a>
+</p>
+
+</section>
+
+</main>
+
+<footer>
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+<script>
+const textInput=document.getElementById("textInput");
+const result=document.getElementById("result");
+const compareInput=document.getElementById("compareInput");
+const hashBox=document.querySelector(".hash-box");
+
+function md5(text){
+  return CryptoJS.MD5(text).toString();
+}
+
+document.getElementById("generate").onclick=()=>{
+  result.textContent=md5(textInput.value);
+  hashBox.classList.remove("match","nomatch");
+};
+
+document.getElementById("clear").onclick=()=>{
+  textInput.value="";
+  result.textContent="";
+  compareInput.value="";
+  hashBox.classList.remove("match","nomatch");
+};
+
+document.getElementById("copyBtn").onclick=()=>{
+  navigator.clipboard.writeText(result.textContent);
+  const btn=document.getElementById("copyBtn");
+  btn.textContent="Copied ✓";
+  setTimeout(()=>btn.textContent="Copy",1000);
+};
+
+compareInput.addEventListener("input",()=>{
+  const val=compareInput.value.trim();
+  hashBox.classList.remove("match","nomatch");
+  if(!val) return;
+  if(val===result.textContent){
+    hashBox.classList.add("match");
+  } else {
+    hashBox.classList.add("nomatch");
+  }
+});
+
+const fileInput=document.getElementById("fileInput");
+const fileZone=document.getElementById("fileZone");
+
+fileZone.onclick=()=>fileInput.click();
+
+fileInput.onchange=()=>{
+  const file=fileInput.files[0];
+  const reader=new FileReader();
+  reader.onload=(e)=>{
+    const wordArray=CryptoJS.lib.WordArray.create(e.target.result);
+    const hash=CryptoJS.MD5(wordArray).toString();
+    result.textContent=hash;
+  };
+  reader.readAsArrayBuffer(file);
+};
+</script>
+
+</body>
+</html>

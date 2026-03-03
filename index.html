@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/css/global.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ToolifyCode – Free Online Tools for Developers & Students</title>
+
+  <meta name="description" content="Free online tools for developers and students: generators, converters, validators, encoders and utilities.">
+
+</head>
+
+<body class="home">
+
+<header>
+  <div class="logo">
+    <a href="index.html">ToolifyCode</a>
+  </div>
+</header>
+
+<main>
+
+<p class="muted">
+ToolifyCode is a collection of free online developer tools including SHA256 generator,
+MD5 generator, Base64 encoder, password generators and many other utilities.
+All tools run locally in your browser and are privacy-friendly.
+</p>
+
+<div id="search-container">
+  <input type="text" id="search-input" placeholder="Search tools...">
+</div>
+
+<div class="tools-grid" id="tools-grid">
+
+<!-- Security -->
+<a href="password-generator.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">Password Generator</div><div class="tool-desc">Create strong random passwords.</div></a>
+<a href="passphrase-generator.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">Passphrase Generator</div><div class="tool-desc">Generate human-readable passphrases.</div></a>
+<a href="hash-generator.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">Hash Generator</div><div class="tool-desc">Generate MD5, SHA hashes.</div></a>
+<a href="jwt-decoder.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">JWT Decoder</div><div class="tool-desc">Decode JSON Web Tokens.</div></a>
+<a href="random-string.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">Random String</div><div class="tool-desc">Generate random strings.</div></a>
+<a href="sha256-generator.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">SHA256 Generator</div><div class="tool-desc">Generate SHA256 hash instantly.</div></a>
+<a href="md5-generator.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">MD5 Generator</div><div class="tool-desc">Generate MD5 hash instantly.</div></a>
+<a href="sha1-generator.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">SHA1 Generator</div><div class="tool-desc">Generate SHA1 hash instantly.</div></a>
+<a href="sha512-generator.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">SHA512 Generator</div><div class="tool-desc">Generate SHA512 hash instantly.</div></a>
+<a href="checksum-generator.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">Checksum Generator</div><div class="tool-desc">Verify file checksums online.</div></a>
+<a href="password-strength-checker.html" class="tool-card"><span class="badge Security">Security</span><div class="tool-title">Password Strength Checker</div><div class="tool-desc">Check how strong your password is instantly.</div></a>
+
+<!-- Converters -->
+<a href="base64.html" class="tool-card"><span class="badge Converters">Converters</span><div class="tool-title">Base64 Encoder/Decoder</div><div class="tool-desc">Convert text to/from Base64.</div></a>
+<a href="url-encoder.html" class="tool-card"><span class="badge Converters">Converters</span><div class="tool-title">URL Encoder/Decoder</div><div class="tool-desc">Percent-encode/decode URLs.</div></a>
+<a href="html-entities.html" class="tool-card"><span class="badge Converters">Converters</span><div class="tool-title">HTML Entities</div><div class="tool-desc">Encode/decode HTML entities.</div></a>
+<a href="csv-json.html" class="tool-card"><span class="badge Converters">Converters</span><div class="tool-title">CSV ⇄ JSON</div><div class="tool-desc">Convert CSV to/from JSON.</div></a>
+<a href="yaml-json.html" class="tool-card"><span class="badge Converters">Converters</span><div class="tool-title">YAML ⇄ JSON</div><div class="tool-desc">Convert YAML to/from JSON.</div></a>
+<a href="markdown-to-html.html" class="tool-card"><span class="badge Converters">Converters</span><div class="tool-title">Markdown → HTML</div><div class="tool-desc">Convert Markdown to HTML.</div></a>
+<a href="number-base.html" class="tool-card"><span class="badge Converters">Converters</span><div class="tool-title">Number Base Converter</div><div class="tool-desc">Convert between bases.</div></a>
+<a href="color-converter.html" class="tool-card"><span class="badge Converters">Converters</span><div class="tool-title">Color Converter</div><div class="tool-desc">HEX ⇄ RGB ⇄ HSL.</div></a>
+<a href="image-to-base64.html" class="tool-card"><span class="badge Converters">Converters</span><div class="tool-title">Image → Base64</div><div class="tool-desc">Convert images to Base64.</div></a>
+
+<!-- Dev -->
+<a href="regex-tester.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">Regex Tester</div><div class="tool-desc">Test regular expressions.</div></a>
+<a href="text-diff.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">Text Diff</div><div class="tool-desc">Compare two texts.</div></a>
+<a href="url-parser.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">URL Parser</div><div class="tool-desc">Parse URLs easily.</div></a>
+<a href="cron-parser.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">Cron Parser</div><div class="tool-desc">Explain cron expressions.</div></a>
+<a href="uuid-generator.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">UUID Generator</div><div class="tool-desc">Generate UUID v4.</div></a>
+<a href="timestamp-converter.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">Timestamp Converter</div><div class="tool-desc">Convert UNIX timestamps.</div></a>
+<a href="ip-subnet-calculator.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">IP Subnet Calculator</div><div class="tool-desc">Calculate subnets.</div></a>
+<a href="utm-builder.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">UTM Builder</div><div class="tool-desc">Generate UTM links.</div></a>
+<a href="json-validator.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">JSON Validator</div><div class="tool-desc">Validate JSON.</div></a>
+<a href="code-formatter.html" class="tool-card"><span class="badge Dev">Dev</span><div class="tool-title">Code Formatter</div><div class="tool-desc">Format your code.</div></a>
+
+<!-- Text -->
+<a href="case-converter.html" class="tool-card"><span class="badge Text">Text</span><div class="tool-title">Case Converter</div><div class="tool-desc">Change text case.</div></a>
+<a href="slugify.html" class="tool-card"><span class="badge Text">Text</span><div class="tool-title">Slugify</div><div class="tool-desc">Create slugs from text.</div></a>
+<a href="lorem-ipsum.html" class="tool-card"><span class="badge Text">Text</span><div class="tool-title">Lorem Ipsum</div><div class="tool-desc">Generate filler text.</div></a>
+<a href="text-stats.html" class="tool-card"><span class="badge Text">Text</span><div class="tool-title">Text Stats</div><div class="tool-desc">Analyze text statistics.</div></a>
+
+</div>
+
+</main>
+
+<footer>
+© 2025 ToolifyCode ·
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy</a> ·
+<a href="contact.html">Contact</a>
+</footer>
+
+<script>
+const searchInput = document.getElementById("search-input");
+const cards = document.querySelectorAll(".tool-card");
+
+searchInput.addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(query) ? "block" : "none";
+  });
+});
+</script>
+
+</body>
+</html>

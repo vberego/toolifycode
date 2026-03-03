@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/css/global.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code Formatter | ToolifyCode</title>
+  <meta name="description" content="Simple offline JavaScript beautifier/minifier (naive tokenizer-based)." />
+  <link rel="canonical" href="https://www.toolifycode.com/code-formatter.html" />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .muted{color:var(--muted)}
+  </style>
+<link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><meta property="og:title" content="ToolifyCode – Free Online Tools" />
+  <meta property="og:description" content="All-in-one toolbox for developers and students: 28+ privacy-friendly tools." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:url" content="https://www.toolifycode.com/code-formatter.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToolifyCode" />
+  <meta name="twitter:description" content="28+ free tools for developers and students." />
+  <meta name="twitter:image" content="preview.png" />
+
+</head>
+<body>
+<div id="site-header"></div>
+<script src="/header.js"></script>
+  <main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+    <!-- Affiliate banner (placeholder)
+         Replace href="#" with your affiliate link.
+         You can change the text freely; keep it short (one line). -->
+
+    <section class="card">
+      <textarea id="code" class="mono" placeholder="Paste JavaScript code here..."></textarea>
+      <div class="stack" style="margin-top:8px">
+        <button id="beautify" class="btn primary">Beautify</button>
+        <button id="minify" class="btn">Minify</button>
+        <button id="clear" class="btn">Clear</button>
+      </div>
+      <p class="muted" style="margin-top:10px">Naive formatter: adds newlines after <code>{</code>, <code>}</code>, <code>;</code>, and <code>,</code>, and indents blocks. For production use Prettier/ESBuild (can be added later).</p>
+    </section>
+<!-- SEO_BLOCK_START -->
+<section class="card" aria-label="About this tool" id="seo-block">
+  <h2>What is this tool?</h2>
+  <p class="muted">
+    This tool helps you solve common developer tasks quickly, directly in your browser.
+    ToolifyCode is privacy-friendly and does not require sign-up.
+  </p>
+
+  <h2>How to use it</h2>
+  <p class="muted">
+    Paste your input, choose the options you need, and copy the result. The tool runs locally in your browser.
+  </p>
+
+  <h2>Tips</h2>
+  <ul class="muted">
+    <li>Use this tool for quick validation and conversions during development.</li>
+    <li>Double-check results when working with production secrets.</li>
+    <li>Explore related tools from the main hub for faster workflows.</li>
+  </ul>
+
+  <p class="muted">
+    Back to hub: <a href="index.html" style="color:var(--accent);text-decoration:none">ToolifyCode tools</a>.
+  </p>
+</section>
+<!-- SEO_BLOCK_END -->
+  </main>
+  <footer style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">© 2025 ToolifyCode · <a href="about.html" style="color:var(--accent);text-decoration:none">About</a> · <a href="privacy.html" style="color:var(--accent);text-decoration:none">Privacy</a> · <a href="contact.html" style="color:var(--accent);text-decoration:none">Contact</a></footer>
+<script>
+(function(){
+  const ta=document.getElementById('code');
+  function beautify(s){
+    // Remove existing excessive whitespace, but keep strings intact
+    let out='', indent=0, i=0, inStr=false, strQ='', esc=false;
+    function nl(){ out += '\n' + '  '.repeat(indent); }
+    while(i<s.length){
+      const ch=s[i];
+      if(inStr){
+        out += ch;
+        if(esc){ esc=false; }
+        else if(ch==='\\'){ esc=true; }
+        else if(ch===strQ){ inStr=false; }
+        i++; continue;
+      }
+      if(ch==='"' || ch==="'" || ch==='`'){ inStr=true; strQ=ch; out+=ch; i++; continue; }
+      if(ch==='{'){ out+= '{'; indent++; nl(); i++; continue; }
+      if(ch==='}'){ indent=Math.max(0,indent-1); out='\n' + '  '.repeat(indent) + out.trimEnd(); out += '\n' + '  '.repeat(indent) + '}'; i++; nl(); continue; }
+      if(ch===';'){ out+=';'; nl(); i++; continue; }
+      if(ch===','){ out+=','; out+=' '; i++; continue; }
+      if(/\s/.test(ch)){ out+=' '; i++; continue; }
+      out+=ch; i++;
+    }
+    // Cleanup multiple spaces
+    out = out.replace(/\s+\n/g,'\n').replace(/\n\s+\n/g,'\n');
+    return out.trim()+'\n';
+  }
+  function minify(s){
+    // very naive minify: remove comments and whitespace (not safe for all code)
+    s = s.replace(/\/\*[\s\S]*?\*\//g,''); // block comments
+    s = s.replace(/([^:])\/\/.*$/gm,'$1'); // line comments (not in URLs)
+    // collapse whitespace outside strings
+    let out='', inStr=false, strQ='', esc=false;
+    for(let i=0;i<s.length;i++){ const ch=s[i];
+      if(inStr){ out+=ch; if(esc){esc=false;} else if(ch==='\\'){esc=true;} else if(ch===strQ){inStr=false;} continue; }
+      if(ch==='"'||ch==="'"||ch==='`'){ inStr=true; strQ=ch; out+=ch; continue; }
+      if(/\s/.test(ch)) continue; out+=ch;
+    }
+    return out;
+  }
+  document.getElementById('beautify').addEventListener('click',()=>{ ta.value = beautify(ta.value); });
+  document.getElementById('minify').addEventListener('click',()=>{ ta.value = minify(ta.value); });
+  document.getElementById('clear').addEventListener('click',()=>{ ta.value=''; });
+})();</script>
+
+<script>
+// SAFE MODE: surface JS errors instead of silent hangs
+window.addEventListener('error', e => { console.log('[SAFE ERROR]', e.message || e); });
+window.addEventListener('unhandledrejection', e => { console.log('[SAFE PROMISE]', (e.reason && e.reason.message) || e.reason); });
+</script>
+
+</body>
+</html>

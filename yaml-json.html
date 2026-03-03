@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/css/global.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yaml Json | ToolifyCode</title>
+  <meta name="description" content="Convert between YAML and JSON formats (basic YAML subset, offline)." />
+  <link rel="canonical" href="https://www.toolifycode.com/yaml-json.html" />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+    textarea{min-height:220px;width:100%;background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:var(--fg);padding:10px 12px}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .muted{color:var(--muted)}
+  </style>
+<link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><meta property="og:title" content="ToolifyCode – Free Online Tools" />
+  <meta property="og:description" content="All-in-one toolbox for developers and students: 28+ privacy-friendly tools." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:url" content="https://www.toolifycode.com/yaml-json.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToolifyCode" />
+  <meta name="twitter:description" content="28+ free tools for developers and students." />
+  <meta name="twitter:image" content="preview.png" />
+
+</head>
+<body>
+<div id="site-header"></div>
+<script src="/header.js"></script>
+  <main>
+<div id="global-search"></div>
+<script src="search.js"></script>
+    <!-- Affiliate banner (placeholder)
+         Replace href="#" with your affiliate link.
+         You can change the text freely; keep it short (one line). -->
+
+    <section class="card">
+      <div class="grid">
+        <div>
+          <h3>YAML</h3>
+          <textarea id="yaml" placeholder="name: Alice&#10;age: 30&#10;skills:&#10;  - C&#10;  - Python"></textarea>
+          <div class="stack" style="margin-top:8px">
+            <button id="y2j" class="btn primary">YAML → JSON</button>
+            <button id="clearY" class="btn">Clear</button>
+          </div>
+        </div>
+        <div>
+          <h3>JSON</h3>
+          <textarea id="json" placeholder='{"name":"Alice","age":30,"skills":["C","Python"]}'></textarea>
+          <div class="stack" style="margin-top:8px">
+            <button id="j2y" class="btn">JSON → YAML</button>
+            <button id="prettyJ" class="btn">Pretty</button>
+            <button id="minJ" class="btn">Minify</button>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:10px">Note: YAML parser supports a <em>basic subset</em> (indentation, key: value, lists with <code>-</code>, strings/numbers/bool/null). For advanced YAML features, use a full parser library.</p>
+      <div id="status" class="muted"></div>
+    </section>
+<!-- SEO_BLOCK_START -->
+<section class="card" aria-label="About this tool" id="seo-block">
+  <h2>What is this tool?</h2>
+  <p class="muted">
+    This tool helps you solve common developer tasks quickly, directly in your browser.
+    ToolifyCode is privacy-friendly and does not require sign-up.
+  </p>
+
+  <h2>How to use it</h2>
+  <p class="muted">
+    Paste your input, choose the options you need, and copy the result. The tool runs locally in your browser.
+  </p>
+
+  <h2>Tips</h2>
+  <ul class="muted">
+    <li>Use this tool for quick validation and conversions during development.</li>
+    <li>Double-check results when working with production secrets.</li>
+    <li>Explore related tools from the main hub for faster workflows.</li>
+  </ul>
+
+  <p class="muted">
+    Back to hub: <a href="index.html" style="color:var(--accent);text-decoration:none">ToolifyCode tools</a>.
+  </p>
+</section>
+<!-- SEO_BLOCK_END -->
+  </main>
+  <footer style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">© 2025 ToolifyCode · <a href="about.html" style="color:var(--accent);text-decoration:none">About</a> · <a href="privacy.html" style="color:var(--accent);text-decoration:none">Privacy</a> · <a href="contact.html" style="color:var(--accent);text-decoration:none">Contact</a></footer>
+<script>
+(function(){
+  const yEl=document.getElementById('yaml'), jEl=document.getElementById('json'), status=document.getElementById('status');
+  function ok(m){status.textContent=m; status.style.color='#22c55e'}
+  function bad(m){status.textContent=m; status.style.color='#ef4444'}
+
+  // Simple YAML -> JS (basic subset)
+  function parseYAML(yaml){
+    const lines = yaml.replace(/\t/g,'  ').split(/\r?\n/);
+    const root = {indent:-1, type:'object', value:{}, parent:null, key:null};
+    let current = root;
+    const stack = [root];
+    function setKV(obj, key, val){ if(obj.type!=='object') { throw new Error('Invalid placement'); } obj.value[key]=val; }
+    function pushNode(type, parent){
+      const node = {indent:0, type, parent, value: type==='array'?[]:{} };
+      return node;
+    }
+    function toScalar(s){
+      if (s === 'null' || s === 'Null' || s === 'NULL' ) return null;
+      if (s === 'true' || s === 'True' || s === 'TRUE' ) return true;
+      if (s === 'false'|| s === 'False'|| s === 'FALSE') return false;
+      if (!isNaN(Number(s))) return Number(s);
+      // strip quotes
+      const m = s.match(/^['"](.*)['"]$/); return m? m[1] : s;
+    }
+    for (let raw of lines){
+      if (!raw.trim() || raw.trim().startsWith('#')) continue;
+      const indent = raw.match(/^\s*/)[0].length;
+      const line = raw.trim();
+      // adjust stack based on indent
+      while (stack.length && indent <= stack[stack.length-1].indent) stack.pop();
+      const parent = stack[stack.length-1];
+
+      if (line.startsWith('- ')){
+        // list item
+        if (parent.type !== 'array'){
+          // create array under last key if possible
+          if (parent.lastKey){
+            const arr = {indent, type:'array', value:[], parent};
+            parent.value[parent.lastKey] = arr;
+            stack.push(arr);
+          } else {
+            // or implicit array at root
+            if (parent.type==='object') {
+              // create or convert to array with key 'list'
+              if (!parent.value.list){ parent.value.list = {indent, type:'array', value:[], parent}; }
+              stack.push(parent.value.list);
+            } else {
+              throw new Error('List item without array context');
+            }
+          }
+        }
+        const arrNode = stack[stack.length-1];
+        const itemStr = line.slice(2).trim();
+        if (itemStr.includes(': ')){
+          // inline object after dash
+          const [k,v] = itemStr.split(/:\s+/,2);
+          const obj = {indent, type:'object', value:{}, parent:arrNode};
+          obj.value[k] = toScalar(v);
+          arrNode.value.push(obj);
+          stack.push(obj);
+        } else if (itemStr){
+          arrNode.value.push(toScalar(itemStr));
+        } else {
+          // nested structure follows
+          arrNode.value.push({indent, type:'object', value:{}, parent:arrNode});
+          stack.push(arrNode.value[arrNode.value.length-1]);
+        }
+      } else if (line.includes(':')){
+        const [k,vRaw] = line.split(/:\s*/,2);
+        parent.lastKey = k;
+        if (vRaw === '' || vRaw === undefined){
+          // key with nested block
+          const obj = {indent, type:'object', value:{}, parent};
+          parent.value[k] = obj;
+          stack.push(obj);
+        } else {
+          parent.value[k] = toScalar(vRaw);
+        }
+      } else {
+        throw new Error('Unrecognized YAML line: '+line);
+      }
+      // attach indent to the latest node on stack
+      if (stack.length) stack[stack.length-1].indent = indent;
+    }
+    // unwrap nodes into plain JS
+    function unwrap(node){
+      if (!node || typeof node !== 'object' || node.type===undefined) return node;
+      if (node.type === 'object'){
+        const o = {}; for (const [k,v] of Object.entries(node.value)){ o[k]=unwrap(v); } return o;
+      } else if (node.type === 'array'){
+        return node.value.map(unwrap);
+      }
+      return node;
+    }
+    return unwrap(root);
+  }
+
+  function y2j(){
+    try{
+      const ast = parseYAML(yEl.value);
+      const plain = ast && ast && ast !== null ? (ast.value ? ast.value : ast) : {};
+      jEl.value = JSON.stringify(plain, null, 2);
+      ok('Converted YAML → JSON');
+    }catch(e){ bad('YAML error: '+e.message); }
+  }
+  function j2y(){
+    try{
+      const obj = JSON.parse(jEl.value);
+      function toY(obj, indent=''){
+        if (Array.isArray(obj)){
+          return obj.map(it=> indent+'- '+ (typeof it==='object' && it !== null ? '\n'+toY(it, indent+'  ') : String(it))).join('\n');
+        } else if (obj && typeof obj === 'object'){
+          return Object.keys(obj).map(k=>{
+            const v=obj[k];
+            if (v && typeof v==='object'){
+              return indent+k+':\n'+toY(v, indent+'  ');
+            } else {
+              return indent+k+': '+JSON.stringify(v).replace(/^"|"$/g,'');
+            }
+          }).join('\n');
+        } else {
+          return indent + String(obj);
+        }
+      }
+      yEl.value = toY(obj);
+      ok('Converted JSON → YAML');
+    }catch(e){ bad('JSON error: '+e.message); }
+  }
+  document.getElementById('y2j').addEventListener('click', y2j);
+  document.getElementById('j2y').addEventListener('click', j2y);
+  document.getElementById('prettyJ').addEventListener('click', ()=>{ try{ const o=JSON.parse(jEl.value); jEl.value=JSON.stringify(o,null,2); ok('Pretty'); }catch(e){ bad('Invalid JSON'); } });
+  document.getElementById('minJ').addEventListener('click', ()=>{ try{ const o=JSON.parse(jEl.value); jEl.value=JSON.stringify(o); ok('Minified'); }catch(e){ bad('Invalid JSON'); } });
+  document.getElementById('clearY').addEventListener('click', ()=>{ yEl.value=''; status.textContent=''; });
+})();</script>
+
+<script>
+// SAFE MODE: surface JS errors instead of silent hangs
+window.addEventListener('error', e => { console.log('[SAFE ERROR]', e.message || e); });
+window.addEventListener('unhandledrejection', e => { console.log('[SAFE PROMISE]', (e.reason && e.reason.message) || e.reason); });
+</script>
+
+</body>
+</html>

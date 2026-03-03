@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JWT Decoder Online | Decode JSON Web Tokens – ToolifyCode</title>
+  <meta name="description" content="Decode a JWT token online and view header and payload as JSON. Client-side decoding, privacy-friendly, no sign-up." />
+  <link rel="canonical" href="https://www.toolifycode.com/jwt-decoder.html" />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root{--bg:#0f1220;--card:#14182b;--fg:#e8ecff;--muted:#9aa4c8;--accent:#6ea8fe}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial;background:linear-gradient(180deg,#0f1220,#11152a);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
+    header{padding:18px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+    header a{color:var(--accent);text-decoration:none}
+    main{max-width:980px;width:100%;margin:0 auto;padding:20px;flex:1;display:flex;flex-direction:column;gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1a2140;color:var(--fg)}
+    .btn.primary{background:linear-gradient(180deg,#2b5cff,#427dff)}
+    textarea,input,select{background:#0e1326;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:var(--fg);padding:10px 12px}
+    textarea{min-height:140px;width:100%}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace}
+    .muted{color:var(--muted)}
+    img.preview{max-width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+  </style>
+
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><meta property="og:title" content="ToolifyCode – Free Online Tools" />
+  <meta property="og:description" content="All-in-one toolbox for developers and students: 28+ privacy-friendly tools." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:url" content="https://www.toolifycode.com/jwt-decoder.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToolifyCode" />
+  <meta name="twitter:description" content="28+ free tools for developers and students." />
+  <meta name="twitter:image" content="preview.png" />
+
+</head>
+<body>
+<div id="global-search"></div>
+<script src="search.js"></script>
+  <header>
+    <h1>JWT Decoder</h1>
+    <nav><a href="index.html">← Back to hub</a></nav>
+  </header>
+  <main>
+  <section class="card" id="affiliate-banner" aria-label="Sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div><strong>Recommended:</strong> Secure your passwords with a trusted manager.</div>
+    <a class="btn primary" href="#" rel="nofollow noopener" target="_blank">Learn more</a>
+  </section>
+
+<section class="card">
+  <textarea id="jwt" class="mono" placeholder="eyJhbGciOi..."></textarea>
+  <div class="stack"><button id="decode" class="btn primary">Decode</button><button id="clear" class="btn">Clear</button></div>
+  <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="card"><div class="muted">Header</div><pre id="hdr" class="mono"></pre></div>
+    <div class="card"><div class="muted">Payload</div><pre id="pld" class="mono"></pre></div>
+  </div>
+  <p class="muted">Note: This tool does <strong>not</strong> verify the signature. Decode only.</p>
+</section>
+<script>(function(){function b64urlToBytes(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const str=atob(s);return new TextDecoder().decode(new Uint8Array([...str].map(c=>c.charCodeAt(0))));}function pretty(s){try{return JSON.stringify(JSON.parse(s),null,2)}catch{return s}}const t=document.getElementById('jwt'),h=document.getElementById('hdr'),p=document.getElementById('pld');document.getElementById('decode').addEventListener('click',()=>{try{const [a,b]=t.value.trim().split('.');h.textContent=pretty(b64urlToBytes(a));p.textContent=pretty(b64urlToBytes(b));}catch(e){alert('Invalid JWT')}});document.getElementById('clear').addEventListener('click',()=>{t.value='';h.textContent='';p.textContent='';});})();</script>
+
+  <footer style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">
+    © 2025 ToolifyCode ·
+    <a href="about.html" style="color:var(--accent);text-decoration:none">About</a> ·
+    <a href="privacy.html" style="color:var(--accent);text-decoration:none">Privacy</a> ·
+    <a href="contact.html" style="color:var(--accent);text-decoration:none">Contact</a>
+  </footer>
+<section class="card" aria-label="About JWT Decoder" id="seo-block">
+  <h2>JWT Decoder Online</h2>
+  <p class="muted">
+    A JWT Decoder helps you inspect JSON Web Tokens by decoding their header and payload into readable JSON.
+    This is commonly used when debugging authentication flows or inspecting user claims.
+  </p>
+
+  <h2>How to decode a JWT</h2>
+  <p class="muted">
+    Paste the JWT token into the decoder to instantly view its contents.
+    Decoding happens locally in your browser, keeping your data private.
+  </p>
+
+  <h2>Important security note</h2>
+  <p class="muted">
+    Decoding a JWT does not verify its authenticity.
+    Always verify tokens on the server using the appropriate secret or public key.
+  </p>
+
+  <p class="muted">
+    Related tools:
+    <a href="base64.html">Base64 Decoder</a>,
+    <a href="json-validator.html">JSON Validator</a>
+  </p>
+</section>
+</main>
+
+<script>
+// SAFE MODE: surface JS errors instead of silent hangs
+window.addEventListener('error', e => { console.log('[SAFE ERROR]', e.message || e); });
+window.addEventListener('unhandledrejection', e => { console.log('[SAFE PROMISE]', (e.reason && e.reason.message) || e.reason); });
+</script>
+
+</body>
+</html>
